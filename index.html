@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杖劍傳說時間表計算機</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET (100% Self-Contained, Zero External CDN)
+       ========================================================================= */
+    :root {
+      --bg-base: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --bg-input: #090e1a;
+      --bg-hover: rgba(30, 41, 59, 0.72);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.34);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-amber: #f59e0b;
+      --accent-amber-light: #fcd34d;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-amber-border: rgba(245, 158, 11, 0.42);
+
+      --accent-emerald: #10b981;
+      --accent-emerald-light: #6ee7b7;
+      --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+      --accent-emerald-border: rgba(16, 185, 129, 0.42);
+
+      --accent-sky: #38bdf8;
+      --accent-purple: #c084fc;
+      --accent-rose: #fb7185;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 10px 28px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.07) 0%, transparent 42%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283759;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d5282;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 24px 24px 48px;
+        gap: 20px;
+      }
+    }
+
+    /* =========================================================================
+       2. COMMON COMPONENTS
+       ========================================================================= */
+    .card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.65) 0%, rgba(17, 24, 39, 0.95) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .sub-box {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090d16;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    }
+    .btn-amber:hover { filter: brightness(1.08); }
+
+    .btn-amber-soft {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber-light);
+      border-color: var(--accent-amber-border);
+    }
+    .btn-amber-soft:hover { background: rgba(245, 158, 11, 0.25); }
+    .btn-amber-soft.is-active {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090d16;
+      font-weight: 700;
+    }
+
+    .btn-purple-soft {
+      background: rgba(168, 85, 247, 0.15);
+      color: #e9d5ff;
+      border-color: rgba(192, 132, 252, 0.42);
+    }
+    .btn-purple-soft:hover { background: rgba(168, 85, 247, 0.26); }
+    .btn-purple-soft.is-active {
+      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn-emerald-soft {
+      background: var(--accent-emerald-bg);
+      color: var(--accent-emerald-light);
+      border-color: var(--accent-emerald-border);
+    }
+    .btn-emerald-soft:hover { background: rgba(16, 185, 129, 0.24); }
+
+    .btn-sky {
+      background: #0284c7;
+      color: #fff;
+    }
+    .btn-sky:hover { background: #0369a1; }
+
+    .btn-sky-soft {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .btn-sky-soft:hover { background: rgba(56, 189, 248, 0.24); }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover {
+      background: rgba(51, 65, 85, 0.9);
+      color: #fff;
+    }
+
+    .input-ctrl {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-ctrl:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* =========================================================================
+       3. HEADER
+       ========================================================================= */
+    .header-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(125deg, #0f172a 0%, #1e293b 52%, #111827 100%);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+      color: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.32);
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fef3c7 0%, #fbbf24 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @media (min-width: 640px) {
+      .brand-title { font-size: 24px; }
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber-light);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       4. DASHBOARD SUMMARY GRID
+       ========================================================================= */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .dash-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1180px) {
+      .dash-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .dash-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-card-highlight {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.85) 0%, rgba(69, 39, 12, 0.35) 100%);
+    }
+
+    .dash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dash-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .dash-main-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dash-big-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-amber);
+      line-height: 1.1;
+    }
+
+    .dash-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .dash-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .dash-diff-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .diff-chip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      line-height: 1.35;
+      border: 1px solid transparent;
+    }
+    .diff-normal { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.38); }
+    .diff-hard { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.38); }
+    .diff-nightmare { background: rgba(192, 132, 252, 0.16); color: #d8b4fe; border-color: rgba(192, 132, 252, 0.4); }
+    .diff-hell { background: rgba(251, 113, 133, 0.16); color: #fda4af; border-color: rgba(251, 113, 133, 0.4); }
+    .diff-abyss { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.48); }
+
+    .abyss-unlock-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      background: rgba(245, 158, 11, 0.26);
+      color: #fef08a;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       5. SETTINGS & SEASON ADJUSTMENT PANEL
+       ========================================================================= */
+    .settings-panel {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .settings-top-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 1024px) {
+      .settings-top-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .section-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Quick Season Adjustment Grid */
+    .adj-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 480px) {
+      .adj-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .adj-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 1280px) {
+      .adj-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+
+    .adj-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+    .adj-item.is-advance { border-color: rgba(16, 185, 129, 0.58); }
+    .adj-item.is-delay { border-color: rgba(245, 158, 11, 0.58); }
+
+    .adj-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .adj-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .adj-dir-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .adj-dir-select.txt-advance {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .adj-dir-select.txt-delay {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .adj-num-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .adj-num-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 5px 22px 5px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .adj-num-input:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+    }
+    .adj-num-input.txt-advance {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .adj-num-input.txt-delay {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .adj-unit {
+      position: absolute;
+      right: 7px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       6. QUICK LOOKUP & COMPREHENSIVE QUERY TOOLBAR
+       ========================================================================= */
+    .quick-lookup-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .lookup-inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lookup-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .lookup-result-panel {
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .lookup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (min-width: 900px) {
+      .lookup-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .lookup-subcard {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .query-toolbar {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input-box {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 220px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 32px 8px 34px;
+      font-size: 13.5px;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear-btn.visible { display: flex; }
+
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--bg-input);
+      color: #cbd5e1;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill-btn:hover {
+      background: #1e293b;
+      color: #fff;
+    }
+    .pill-btn.active {
+      background: var(--accent-amber);
+      color: #090d16;
+      border-color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent-amber);
+      cursor: pointer;
+    }
+
+    /* Country Badges */
+    .c-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .c-forest { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    .c-mountain { background: rgba(168, 162, 158, 0.2); color: #e7e5e4; border-color: rgba(168, 162, 158, 0.42); }
+    .c-marsh { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border-color: rgba(6, 182, 212, 0.4); }
+    .c-dragon { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.42); }
+    .c-feather { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+    .c-hapadi { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.42); }
+    .c-ignis { background: rgba(129, 140, 248, 0.18); color: #c7d2fe; border-color: rgba(129, 140, 248, 0.42); }
+    .c-epoxi { background: rgba(45, 212, 191, 0.16); color: #5eead4; border-color: rgba(45, 212, 191, 0.4); }
+    .c-nova { background: rgba(232, 121, 249, 0.18); color: #f5d0fe; border-color: rgba(232, 121, 249, 0.42); }
+
+    /* =========================================================================
+       7. DATA TABLE
+       ========================================================================= */
+    .table-card { overflow: hidden; }
+
+    .table-meta-bar {
+      padding: 10px 16px;
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 75vh;
+      position: relative;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: #0a101f;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    th {
+      padding: 11px 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: left;
+    }
+    th.center, td.center { text-align: center; }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      vertical-align: middle;
+    }
+
+    tbody tr { transition: background-color 0.12s ease; }
+    tbody tr:hover { background-color: var(--bg-hover); }
+    tbody tr.row-country-start {
+      background-color: rgba(30, 41, 59, 0.55);
+      border-top: 2px solid rgba(148, 163, 184, 0.36);
+    }
+    tbody tr.row-today {
+      background-color: rgba(6, 78, 59, 0.5);
+      box-shadow: inset 4px 0 0 #10b981;
+    }
+    tbody tr.row-soon {
+      background-color: rgba(120, 53, 15, 0.35);
+      box-shadow: inset 4px 0 0 #f59e0b;
+    }
+    tbody tr.row-past { opacity: 0.88; }
+    tbody tr.row-flash {
+      outline: 2px solid #fbbf24;
+      outline-offset: -2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .st-past { background: rgba(30, 41, 59, 0.92); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.38); }
+    .st-today { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.6); }
+    .st-soon { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.55); font-family: var(--font-mono); }
+    .st-future { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); font-family: var(--font-mono); }
+    .st-level { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+
+    .desc-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .dt-job { background: rgba(168, 85, 247, 0.15); color: #e9d5ff; border-color: rgba(168, 85, 247, 0.38); }
+    .dt-map { background: rgba(6, 182, 212, 0.15); color: #a5f3fc; border-color: rgba(6, 182, 212, 0.38); }
+    .dt-relic { background: rgba(245, 158, 11, 0.15); color: #fde68a; border-color: rgba(245, 158, 11, 0.38); }
+    .dt-pet { background: rgba(236, 72, 153, 0.15); color: #fbcfe8; border-color: rgba(236, 72, 153, 0.38); }
+
+    .mult-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .table-adj-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .table-adj-ctrl .adj-dir-select {
+      width: auto;
+      padding: 3px 5px;
+      font-size: 11.5px;
+    }
+    .table-adj-ctrl .adj-num-input {
+      width: 52px;
+      padding: 3px 4px;
+      font-size: 12px;
+    }
+
+    /* Toast */
+    #toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: #17233c;
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-wrap"></div>
+
+  <div class="container">
+    <!-- 1. TOP NAVIGATION HEADER -->
+    <header class="card header-card">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+            <path d="M13 19l6-6"/>
+            <path d="M16 16l4 4"/>
+            <path d="M19 21l2-2"/>
+            <path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/>
+            <path d="M5 14l4 4"/>
+            <path d="M7 17l-3 3"/>
+            <path d="M3 19l2 2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">杖劍傳說時間表計算機</h1>
+            <span class="pill-tag">官方全 9 國度 / 77 節點完整資料</span>
+            <span id="preset-status-badge" class="pill-tag" style="background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35);">目前：標準時間表</span>
+          </div>
+          <p class="brand-sub">精準計算開服天數、副本戰力門檻（含深淵 7 天後解鎖標記）、轉職等級、賽季地圖與金紅裝詞條倍率</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-preset-standard" class="btn btn-amber-soft is-active">
+          標準時間表
+        </button>
+        <button type="button" id="btn-preset-author" class="btn btn-purple-soft">
+          作者時間表
+        </button>
+        <button type="button" id="btn-export-csv" class="btn btn-emerald-soft">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          匯出 CSV
+        </button>
+        <button type="button" id="btn-download-html" class="btn btn-sky-soft">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          下載離線網頁 (.html)
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. DASHBOARD OVERVIEW (4 CARDS) -->
+    <section class="dash-grid">
+      <!-- Card 1: Current Progress Reference -->
+      <div class="card dash-card">
+        <div class="dash-top">
+          <span class="dash-label">目前進度基準</span>
+          <button type="button" id="btn-today-ref" class="btn btn-sky-soft" style="padding: 3px 9px; font-size: 11.5px;">回到今天</button>
+        </div>
+        <div class="dash-main-row">
+          <div>
+            <span style="font-size: 12px; color: var(--text-secondary);">開服第</span>
+            <span id="dash-current-day" class="dash-big-num mono">--</span>
+            <span style="font-size: 12px; color: var(--text-secondary);">天</span>
+          </div>
+          <div style="text-align: right;">
+            <label for="input-ref-date" style="display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 3px;">查詢基準日</label>
+            <input type="date" id="input-ref-date" class="input-ctrl mono" style="padding: 4px 8px; font-size: 12px;" />
+          </div>
+        </div>
+        <div id="dash-day-note" class="dash-desc">開服日：2025-07-15 (星期二)</div>
+      </div>
+
+      <!-- Card 2: Current Country / Season -->
+      <div class="card dash-card">
+        <div class="dash-top">
+          <span class="dash-label">當前所處國度／賽季</span>
+          <span id="dash-country-badge" class="c-badge c-forest">--</span>
+        </div>
+        <div>
+          <div id="dash-country-main" class="dash-title">--</div>
+          <div id="dash-country-sub" class="dash-desc" style="margin-top: 3px;">--</div>
+        </div>
+        <div class="progress-track">
+          <div id="dash-country-progress" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Latest Unlocked Node -->
+      <div class="card dash-card">
+        <div class="dash-top">
+          <span class="dash-label" style="color: var(--accent-emerald-light);">已開啟最新項目</span>
+          <span id="dash-latest-day" class="status-pill st-today">--</span>
+        </div>
+        <div>
+          <div id="dash-latest-name" class="dash-title">--</div>
+          <div id="dash-latest-info" class="dash-diff-wrap">--</div>
+        </div>
+        <div id="dash-latest-date" class="dash-desc mono">--</div>
+      </div>
+
+      <!-- Card 4: Next Upcoming Node -->
+      <div class="card dash-card dash-card-highlight">
+        <div class="dash-top">
+          <span class="dash-label" style="color: var(--accent-amber-light);">下一個即將開啟</span>
+          <span id="dash-next-countdown" class="status-pill st-soon">--</span>
+        </div>
+        <div>
+          <div id="dash-next-name" class="dash-title" style="color: #fef3c7;">--</div>
+          <div id="dash-next-info" class="dash-diff-wrap">--</div>
+        </div>
+        <div id="dash-next-date" class="dash-desc mono" style="color: var(--accent-amber-light);">--</div>
+      </div>
+    </section>
+
+    <!-- 3. SERVER START DATE, REVERSE TOOL & 7-COUNTRY SEASON ADJUSTMENTS -->
+    <section class="card settings-panel">
+      <div class="settings-top-grid">
+        <!-- Server Start Date -->
+        <div class="sub-box" style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+            <label for="input-server-start" class="section-heading">
+              <span class="dot" style="background: var(--accent-amber);"></span>
+              開服日期設定（開服當天為第 1 天）
+            </label>
+            <span id="server-start-weekday" class="mono" style="font-size: 12px; color: var(--text-secondary);">星期二</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <input type="date" id="input-server-start" value="2025-07-15" class="input-ctrl mono" style="font-weight: 700; color: var(--accent-amber-light); font-size: 14px;" />
+            <span style="font-size: 12px; color: var(--text-secondary);">變更開服日期後，全表 77 筆節點日期即時重新換算</span>
+          </div>
+        </div>
+
+        <!-- Reverse Server Start Date Calculator -->
+        <div class="sub-box" style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+          <div class="section-heading">
+            <span class="dot" style="background: var(--accent-sky);"></span>
+            反推開服日小工具
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+            <label for="input-known-day" style="font-size: 12.5px; color: var(--text-secondary);">目前遊戲內開服第</label>
+            <input type="number" id="input-known-day" min="1" max="3650" placeholder="例如：150" class="input-ctrl mono" style="width: 110px;" />
+            <span style="font-size: 12.5px; color: var(--text-secondary);">天</span>
+            <button type="button" id="btn-apply-reverse" class="btn btn-sky">
+              反推套用
+            </button>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary);">公式：<span class="mono">開服日 = 查詢基準日 - (天數 - 1)</span></div>
+        </div>
+      </div>
+
+      <!-- 7 Countries Season Adjustment Quick Bar -->
+      <div class="sub-box">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <div class="section-heading">
+            <span class="dot" style="background: var(--accent-emerald);"></span>
+            賽季天數補正快捷列
+            <span style="font-size: 11.5px; font-weight: 400; color: var(--text-secondary);">（選「提前 (-)」減去對應天數；選「延後 (+)」加上對應天數，並向後累計）</span>
+          </div>
+          <span id="total-adj-summary" class="mono" style="font-size: 12px; color: var(--accent-amber-light);">目前總累積補正：0 天</span>
+        </div>
+
+        <div id="quick-adj-grid" class="adj-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. SPECIFIC DATE / DAY QUICK LOOKUP PANEL -->
+    <section class="card quick-lookup-card">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+        <div class="section-heading">
+          <span class="dot" style="background: var(--accent-sky);"></span>
+          特定日期／天數快查區
+          <span style="font-size: 11.5px; font-weight: 400; color: var(--text-secondary);">（輸入任意日期或開服天數，即時檢視當時進度與難度戰力）</span>
+        </div>
+      </div>
+
+      <div class="lookup-inputs-row">
+        <div class="lookup-field">
+          <label for="lookup-date-input" style="font-size: 12.5px; font-weight: 600; color: #7dd3fc;">指定日期查詢：</label>
+          <input type="date" id="lookup-date-input" class="input-ctrl mono" style="padding: 5px 8px; font-size: 13px;" />
+        </div>
+
+        <div class="lookup-field">
+          <label for="lookup-day-input" style="font-size: 12.5px; font-weight: 600; color: #7dd3fc;">指定開服天數查詢：第</label>
+          <input type="number" id="lookup-day-input" min="1" max="3650" placeholder="輸入天數" class="input-ctrl mono" style="width: 100px; padding: 5px 8px; font-size: 13px;" />
+          <span style="font-size: 12.5px; color: var(--text-secondary);">天</span>
+        </div>
+      </div>
+
+      <div id="lookup-result-panel" class="lookup-result-panel">
+        請選擇「指定日期」或輸入「指定開服天數」，即時檢視該時間點的所處國度、最新已開啟項目（含完整難度戰力與深淵 7 天後解鎖標記）以及下一個即將開啟項目。
+      </div>
+    </section>
+
+    <!-- 5. COMPREHENSIVE QUERY & FILTER TOOLBAR -->
+    <section class="card query-toolbar">
+      <div class="search-row">
+        <div class="search-input-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="input-search" class="input-ctrl search-input" placeholder="搜尋項目正名（如 黃泉閣、四轉）、國度（如 龍）、等級（如 160）、古遺物/幻獸或戰力..." autocomplete="off" />
+          <button type="button" id="btn-clear-search" class="search-clear-btn" title="清除關鍵字">✕</button>
+        </div>
+
+        <button type="button" id="btn-exec-query" class="btn btn-amber">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          查詢
+        </button>
+
+        <button type="button" id="btn-reset-filters" class="btn btn-ghost">
+          重設
+        </button>
+
+        <button type="button" id="btn-scroll-current" class="btn btn-amber-soft">
+          定位目前進度
+        </button>
+      </div>
+
+      <!-- Country Filter Pills -->
+      <div class="filter-pills-row" id="country-filter-bar"></div>
+
+      <!-- Type Select + Upcoming Checkbox -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-subtle);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+          <div style="display: inline-flex; align-items: center; gap: 6px;">
+            <label for="select-type-filter" class="filter-group-label">類型篩選：</label>
+            <select id="select-type-filter" class="input-ctrl" style="font-weight: 600;">
+              <option value="all">全部類型</option>
+              <option value="dungeon">副本戰力</option>
+              <option value="seasonMap">賽季地圖</option>
+              <option value="jobSystem">轉職／系統</option>
+              <option value="relicPet">古遺物／幻獸</option>
+            </select>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-only-upcoming" />
+            <span>僅顯示未開啟項目</span>
+          </label>
+        </div>
+
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          提示：支援空白鍵分隔多關鍵字同時查詢（例如：<span class="mono" style="color: #fcd34d;">羽 古遺物</span>）
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MAIN TIMELINE DATA TABLE -->
+    <section class="card table-card">
+      <div class="table-meta-bar">
+        <div>
+          顯示筆數：<strong id="visible-count" class="mono" style="color: var(--accent-amber-light); font-size: 13.5px;">77</strong> / 77 筆節點
+        </div>
+        <div class="legend-list">
+          <span class="legend-item"><span class="legend-swatch" style="background: rgba(16, 185, 129, 0.55); border: 1px solid #10b981;"></span>今日開啟</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: rgba(245, 158, 11, 0.45); border: 1px solid #f59e0b;"></span>1～7 日內即將開啟</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: rgba(51, 65, 85, 0.85);"></span>已開啟</span>
+        </div>
+      </div>
+
+      <div id="table-scroll-container" class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">狀態</th>
+              <th class="center">累計天數</th>
+              <th>開啟日期</th>
+              <th class="center">等級門檻</th>
+              <th class="center">國度</th>
+              <th>各項目正名</th>
+              <th style="color: #6ee7b7;">普通</th>
+              <th style="color: #7dd3fc;">困難</th>
+              <th style="color: #d8b4fe;">惡夢</th>
+              <th style="color: #fda4af;">煉獄</th>
+              <th style="color: #fcd34d;">深淵<div style="font-size: 10px; font-weight: 600; color: #fde68a;">（副本開啟7天後解鎖）</div></th>
+              <th class="center">金紅裝一般詞條加成倍率</th>
+              <th class="center">賽季天數補正<div style="font-size: 10px; font-weight: 400; color: var(--text-secondary);">（提前減 / 延後加）</div></th>
+            </tr>
+          </thead>
+          <tbody id="timeline-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      杖劍傳說時間表計算機 • 全 9 國度 77 筆原始資料完整收錄 • 完全獨立單檔離線運作
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 77-ROW DATASET (EXACT MATCH)
+    // =========================================================================
+    const TIMELINE_DATA = [
+      {"id":0,"baseDay":1,"level":"-","country":"森","isCountryStart":true,"name":"世界之樹","normal":"-","hard":"3.6萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":1,"baseDay":4,"level":"-","country":"山","isCountryStart":true,"name":"機神山","normal":"-","hard":"18萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":2,"baseDay":null,"level":"44","country":"山","isCountryStart":false,"name":"二轉","normal":"職業等級20等(1轉18等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":3,"baseDay":12,"level":"-","country":"澤","isCountryStart":true,"name":"海之宮遺跡","normal":"-","hard":"58萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
+      {"id":4,"baseDay":null,"level":"82","country":"澤","isCountryStart":false,"name":"三轉","normal":"職業等級48等(2轉16等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":5,"baseDay":24,"level":"100","country":"澤","isCountryStart":false,"name":"原水大社","normal":"93萬","hard":"145萬","nightmare":"205萬","hell":"X","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":6,"baseDay":26,"level":"-","country":"澤","isCountryStart":false,"name":"鯨背島","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":7,"baseDay":33,"level":"-","country":"澤","isCountryStart":false,"name":"黃泉閣","normal":"225萬","hard":"275萬","nightmare":"390萬","hell":"620萬","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":8,"baseDay":47,"level":"-","country":"龍","isCountryStart":true,"name":"風魔峽","normal":"-","hard":"235萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
+      {"id":9,"baseDay":null,"level":"106","country":"龍","isCountryStart":false,"name":"四轉","normal":"職業等級89等(3轉19等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":10,"baseDay":null,"level":"108","country":"龍","isCountryStart":false,"name":"幻獸實體化","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":11,"baseDay":null,"level":"116","country":"龍","isCountryStart":false,"name":"雙影幻境","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":12,"baseDay":60,"level":"130","country":"龍","isCountryStart":false,"name":"將軍嶺","normal":"355萬","hard":"500萬","nightmare":"600萬","hell":"X","abyss":"X","multiplier":1.5,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":13,"baseDay":61,"level":"-","country":"龍","isCountryStart":false,"name":"通天塔","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":14,"baseDay":73,"level":"-","country":"龍","isCountryStart":false,"name":"青雲觀","normal":"620萬","hard":"770萬","nightmare":"980萬","hell":"X","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":15,"baseDay":78,"level":"-","country":"龍","isCountryStart":false,"name":"道衍天機","normal":"龍國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":16,"baseDay":86,"level":"-","country":"龍","isCountryStart":false,"name":"古劍城","normal":"1000萬","hard":"1250萬","nightmare":"1580萬","hell":"X","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":17,"baseDay":92,"level":"-","country":"龍","isCountryStart":false,"name":"竹林仙君","normal":"熊貓幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":18,"baseDay":99,"level":"-","country":"龍","isCountryStart":false,"name":"仙海雲舟","normal":"1650萬","hard":"2000萬","nightmare":"2450萬","hell":"4000萬","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":19,"baseDay":114,"level":"-","country":"羽","isCountryStart":true,"name":"結晶螺旋樹","normal":"-","hard":"900萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
+      {"id":20,"baseDay":null,"level":"136","country":"羽","isCountryStart":false,"name":"五轉","normal":"職業等級180等(4轉40等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":21,"baseDay":127,"level":"160","country":"羽","isCountryStart":false,"name":"永恆花園","normal":"1250萬","hard":"1500萬","nightmare":"1800萬","hell":"2850萬","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":22,"baseDay":128,"level":"-","country":"羽","isCountryStart":false,"name":"星海巡遊","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":23,"baseDay":141,"level":"-","country":"羽","isCountryStart":false,"name":"戰淵堡壘","normal":"2000萬","hard":"2600萬","nightmare":"3000萬","hell":"4600萬","abyss":"X","multiplier":1.45,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":24,"baseDay":144,"level":"-","country":"羽","isCountryStart":false,"name":"天穹聖約","normal":"羽國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":25,"baseDay":155,"level":"-","country":"羽","isCountryStart":false,"name":"淨化之庭","normal":"3250萬","hard":"4300萬","nightmare":"5050萬","hell":"7500萬","abyss":"X","multiplier":1.65,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":26,"baseDay":159,"level":"-","country":"羽","isCountryStart":false,"name":"虹彩星靈","normal":"狐狸幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":27,"baseDay":169,"level":"-","country":"羽","isCountryStart":false,"name":"秩序神殿","normal":"5500萬","hard":"6500萬","nightmare":"8200萬","hell":"1.15億","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":28,"baseDay":174,"level":"-","country":"羽","isCountryStart":false,"name":"蒼輝古律","normal":"羽國古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":29,"baseDay":183,"level":"-","country":"羽","isCountryStart":false,"name":"烈陽尖塔","normal":"8450萬","hard":"1億","nightmare":"1.2億","hell":"1.8億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":30,"baseDay":197,"level":"-","country":"羽","isCountryStart":false,"name":"君臨之巢","normal":"1.25億","hard":"1.45億","nightmare":"1.8億","hell":"2.5億","abyss":"3.5億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":31,"baseDay":215,"level":"-","country":"哈帕迪","isCountryStart":true,"name":"奇巧鐘樓","normal":"-","hard":"2700萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
+      {"id":32,"baseDay":null,"level":"172","country":"哈帕迪","isCountryStart":false,"name":"六轉","normal":"職業等級280(5轉50等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":33,"baseDay":null,"level":"180","country":"哈帕迪","isCountryStart":false,"name":"幻獸同調","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":34,"baseDay":228,"level":"190","country":"哈帕迪","isCountryStart":false,"name":"樂園海盜船","normal":"3500萬","hard":"4800萬","nightmare":"5700萬","hell":"8400萬","abyss":"X","multiplier":1.25,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":35,"baseDay":229,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕樂園","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":36,"baseDay":242,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"海皇淺艇","normal":"6200萬","hard":"7200萬","nightmare":"8700萬","hell":"1.3億","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":37,"baseDay":245,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕喜劇","normal":"哈帕迪古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":38,"baseDay":256,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"發條要塞","normal":"9100萬","hard":"1.1億","nightmare":"1.35億","hell":"1.9億","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":39,"baseDay":260,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"鬼術靈貓","normal":"貓咪幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":40,"baseDay":270,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"天象觀測站","normal":"1.45億","hard":"1.75億","nightmare":"2.1億","hell":"3.05億","abyss":"X","multiplier":1.95,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":41,"baseDay":275,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"奇景漫想","normal":"哈帕迪古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":42,"baseDay":284,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"泰坦樂氣球","normal":"2.2億","hard":"2.56億","nightmare":"3億","hell":"4.6億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":43,"baseDay":298,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"星空之城","normal":"3.15億","hard":"3.65億","nightmare":"4.35億","hell":"6.3億","abyss":"8.8億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":44,"baseDay":316,"level":"-","country":"伊格尼斯","isCountryStart":true,"name":"冰棱尖塔","normal":"-","hard":"8200萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":-14},
+      {"id":45,"baseDay":null,"level":"198","country":"伊格尼斯","isCountryStart":false,"name":"七轉","normal":"職業等級380(6轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":46,"baseDay":329,"level":"220","country":"伊格尼斯","isCountryStart":false,"name":"黑岩遺跡","normal":"1.1億","hard":"1.3億","nightmare":"1.56億","hell":"2.3億","abyss":"X","multiplier":1.25,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":47,"baseDay":330,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"霜焰之門","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":48,"baseDay":343,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"永霜聖堂","normal":"1.66億","hard":"1.92億","nightmare":"2.3億","hell":"3.5億","abyss":"X","multiplier":1.45,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":49,"baseDay":346,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"冰火幻歌","normal":"伊格尼斯古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":50,"baseDay":357,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"炎獄王座","normal":"2.4億","hard":"2.8億","nightmare":"3.4億","hell":"5億","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":51,"baseDay":371,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"月之宮殿","normal":"3.58億","hard":"4.15億","nightmare":"5億","hell":"7.5億","abyss":"X","multiplier":1.7,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":52,"baseDay":376,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"均衡聖律","normal":"伊格尼斯古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":53,"baseDay":385,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"赤炎之楔","normal":"5.14億","hard":"5.88億","nightmare":"7.2億","hell":"10.8億","abyss":"X","multiplier":1.95,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":54,"baseDay":399,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"起源之門","normal":"6.8億","hard":"7.8億","nightmare":"9.5億","hell":"13.6億","abyss":"18億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":55,"baseDay":417,"level":"-","country":"艾珀希","isCountryStart":true,"name":"颶風之柱","normal":"-","hard":"2.2億","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":-14},
+      {"id":56,"baseDay":null,"level":"230","country":"艾珀希","isCountryStart":false,"name":"八轉","normal":"職業等級480(7轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":57,"baseDay":430,"level":"250","country":"艾珀希","isCountryStart":false,"name":"潮汐靈殿","normal":"2.9億","hard":"3.5億","nightmare":"4.2億","hell":"6.2億","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":58,"baseDay":431,"level":"-","country":"艾珀希","isCountryStart":false,"name":"裏世界","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":59,"baseDay":444,"level":"-","country":"艾珀希","isCountryStart":false,"name":"焚晶融城","normal":"4.2億","hard":"5.1億","nightmare":"6.1億","hell":"9億","abyss":"X","multiplier":1.55,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":60,"baseDay":448,"level":"-","country":"艾珀希","isCountryStart":false,"name":"瓊華古契","normal":"艾珀希古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":61,"baseDay":458,"level":"-","country":"艾珀希","isCountryStart":false,"name":"磐岩鬥陣","normal":"6.6億","hard":"8.2億","nightmare":"9.7億","hell":"14億","abyss":"X","multiplier":1.75,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":62,"baseDay":472,"level":"-","country":"艾珀希","isCountryStart":false,"name":"耀光聖庭","normal":"10億","hard":"12億","nightmare":"14.5億","hell":"21.5億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":63,"baseDay":478,"level":"-","country":"艾珀希","isCountryStart":false,"name":"聖玉寶札","normal":"艾珀希古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":64,"baseDay":486,"level":"-","country":"艾珀希","isCountryStart":false,"name":"幽蝕深淵","normal":"15億","hard":"18億","nightmare":"21.7億","hell":"32.2億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":65,"baseDay":500,"level":"-","country":"艾珀希","isCountryStart":false,"name":"天隕要塞","normal":"22億","hard":"25億","nightmare":"31億","hell":"44億","abyss":"55億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":66,"baseDay":518,"level":"-","country":"諾瓦","isCountryStart":true,"name":"廢土地堡","normal":"-","hard":"5.6億","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":-14},
+      {"id":67,"baseDay":null,"level":"260","country":"諾瓦","isCountryStart":false,"name":"九轉","normal":"職業等級580(8轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":68,"baseDay":531,"level":"280","country":"諾瓦","isCountryStart":false,"name":"火種飛船","normal":"7.3億","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":69,"baseDay":532,"level":"-","country":"諾瓦","isCountryStart":false,"name":"零號基地","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":70,"baseDay":545,"level":"-","country":"諾瓦","isCountryStart":false,"name":"脈衝信號","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":71,"baseDay":548,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":72,"baseDay":559,"level":"-","country":"諾瓦","isCountryStart":false,"name":"聚變爐心","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":73,"baseDay":573,"level":"-","country":"諾瓦","isCountryStart":false,"name":"超算中心","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":74,"baseDay":578,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":75,"baseDay":587,"level":"-","country":"諾瓦","isCountryStart":false,"name":"重裝武庫","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
+      {"id":76,"baseDay":601,"level":"-","country":"諾瓦","isCountryStart":false,"name":"中樞神座","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0}
+    ];
+
+    const COUNTRY_META = {
+      "森": { cls: "c-forest", dot: "#34d399", startName: "世界之樹" },
+      "山": { cls: "c-mountain", dot: "#a8a29e", startName: "機神山" },
+      "澤": { cls: "c-marsh", dot: "#22d3ee", startName: "海之宮遺跡" },
+      "龍": { cls: "c-dragon", dot: "#f87171", startName: "風魔峽" },
+      "羽": { cls: "c-feather", dot: "#38bdf8", startName: "結晶螺旋樹" },
+      "哈帕迪": { cls: "c-hapadi", dot: "#fbbf24", startName: "奇巧鐘樓" },
+      "伊格尼斯": { cls: "c-ignis", dot: "#818cf8", startName: "冰棱尖塔" },
+      "艾珀希": { cls: "c-epoxi", dot: "#2dd4bf", startName: "颶風之柱" },
+      "諾瓦": { cls: "c-nova", dot: "#e879f9", startName: "廢土地堡" }
+    };
+
+    const ADJUSTABLE_COUNTRIES = ["澤", "龍", "羽", "哈帕迪", "伊格尼斯", "艾珀希", "諾瓦"];
+    const ALL_COUNTRIES = ["全部", "森", "山", "澤", "龍", "羽", "哈帕迪", "伊格尼斯", "艾珀希", "諾瓦"];
+    const WEEKDAYS_ZH = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    const STORAGE_KEY = "staff_sword_timeline_v4";
+
+    // =========================================================================
+    // 2. SAFE STORAGE & APPLICATION STATE
+    // =========================================================================
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function createStandardAdjustments() {
+      const map = {};
+      ADJUSTABLE_COUNTRIES.forEach((c) => {
+        map[c] = { dir: "advance", days: 0 };
+      });
+      return map;
+    }
+
+    function createAuthorAdjustments() {
+      const map = {};
+      TIMELINE_DATA.forEach((row) => {
+        if (row.hasAdj) {
+          const v = row.adjAuthor || 0;
+          map[row.country] = {
+            dir: v < 0 ? "advance" : "delay",
+            days: Math.abs(v)
+          };
+        }
+      });
+      return map;
+    }
+
+    /**
+     * Signed offset calculation:
+     *   dir === 'advance' (提前) => -days
+     *   dir === 'delay'   (延後) => +days
+     */
+    function getSignedOffset(adj) {
+      if (!adj) return 0;
+      const d = Math.max(0, parseInt(adj.days, 10) || 0);
+      if (d === 0) return 0;
+      return adj.dir === "advance" ? -d : d;
+    }
+
+    function formatSignedBadge(signed) {
+      if (!signed || signed === 0) return "0 天";
+      return signed < 0
+        ? `提前 ${Math.abs(signed)} 天 (-${Math.abs(signed)})`
+        : `延後 ${signed} 天 (+${signed})`;
+    }
+
+    let isComposingSearch = false;
+
+    const state = {
+      serverStartDate: "2025-07-15",
+      refDate: getTodayISO(),
+      seasonAdjustments: createStandardAdjustments(),
+      filterCountry: "全部",
+      filterType: "all",
+      onlyUpcoming: false,
+      searchQuery: ""
+    };
+
+    function safeLoadState() {
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.serverStartDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(parsed.serverStartDate)) {
+              state.serverStartDate = parsed.serverStartDate;
+            }
+            if (parsed && parsed.seasonAdjustments && typeof parsed.seasonAdjustments === "object") {
+              ADJUSTABLE_COUNTRIES.forEach((c) => {
+                const item = parsed.seasonAdjustments[c];
+                if (item && typeof item === "object") {
+                  state.seasonAdjustments[c] = {
+                    dir: item.dir === "advance" ? "advance" : "delay",
+                    days: Math.max(0, parseInt(item.days, 10) || 0)
+                  };
+                }
+              });
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function safeSaveState() {
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            serverStartDate: state.serverStartDate,
+            seasonAdjustments: state.seasonAdjustments
+          }));
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. DATE & TIMELINE CALCULATION ENGINE
+    // =========================================================================
+    function parseISODate(str) {
+      if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+      const parts = str.split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function formatDateObj(dt) {
+      if (!dt || isNaN(dt.getTime())) return { iso: "-", weekday: "" };
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return {
+        iso: `${y}-${m}-${d}`,
+        weekday: WEEKDAYS_ZH[dt.getDay()]
+      };
+    }
+
+    function addDays(dt, offset) {
+      const copy = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      copy.setDate(copy.getDate() + offset);
+      return copy;
+    }
+
+    function diffDays(dateA, dateB) {
+      const utcA = Date.UTC(dateA.getFullYear(), dateA.getMonth(), dateA.getDate());
+      const utcB = Date.UTC(dateB.getFullYear(), dateB.getMonth(), dateB.getDate());
+      return Math.floor((utcA - utcB) / 86400000);
+    }
+
+    function getItemCategory(row) {
+      const n = row.normal || "";
+      if (n === "賽季地圖") return "seasonMap";
+      if (n.startsWith("職業等級") || row.baseDay === null) return "jobSystem";
+      if (n.includes("古遺物") || n.includes("幻獸")) return "relicPet";
+      return "dungeon";
+    }
+
+    function computeTimeline() {
+      const startDateObj = parseISODate(state.serverStartDate) || parseISODate("2025-07-15");
+      const refDateObj = parseISODate(state.refDate) || new Date();
+      const currentServerDay = Math.floor((Date.UTC(refDateObj.getFullYear(), refDateObj.getMonth(), refDateObj.getDate()) - Date.UTC(startDateObj.getFullYear(), startDateObj.getMonth(), startDateObj.getDate())) / 86400000) + 1;
+
+      let cumulativeSeasonDelta = 0;
+      const rows = TIMELINE_DATA.map((row) => {
+        const countryDelta = row.hasAdj ? getSignedOffset(state.seasonAdjustments[row.country]) : 0;
+        if (row.hasAdj) {
+          cumulativeSeasonDelta += countryDelta;
+        }
+
+        let actualDay = null;
+        let actualDateISO = "-";
+        let actualWeekday = "";
+        let daysRemaining = null;
+
+        if (row.baseDay !== null) {
+          actualDay = row.baseDay + cumulativeSeasonDelta;
+          const targetDate = addDays(startDateObj, actualDay - 1);
+          const fmt = formatDateObj(targetDate);
+          actualDateISO = fmt.iso;
+          actualWeekday = fmt.weekday;
+          daysRemaining = actualDay - currentServerDay;
+        }
+
+        return {
+          ...row,
+          countryDelta,
+          cumulativeSeasonDelta,
+          actualDay,
+          actualDateISO,
+          actualWeekday,
+          daysRemaining,
+          category: getItemCategory(row)
+        };
+      });
+
+      return {
+        startDateObj,
+        refDateObj,
+        currentServerDay,
+        totalCumOffset: cumulativeSeasonDelta,
+        rows
+      };
+    }
+
+    // =========================================================================
+    // 4. DIFFICULTY & ABYSS 7-DAY UNLOCK RENDER HELPER
+    // =========================================================================
+    function isValidThreshold(val) {
+      if (val === null || val === undefined) return false;
+      const s = String(val).trim();
+      return s !== "" && s !== "-" && s !== "X";
+    }
+
+    function formatNodeDetailsHTML(row) {
+      if (row.category === "seasonMap") {
+        return `<span class="desc-tag dt-map" style="padding: 2px 8px; font-size: 11.5px;">賽季地圖</span>`;
+      }
+      if (row.category === "relicPet") {
+        const dtCls = row.normal && row.normal.includes("幻獸") ? "dt-pet" : "dt-relic";
+        return `<span class="desc-tag ${dtCls}" style="padding: 2px 8px; font-size: 11.5px;">${row.normal}</span>`;
+      }
+      if (row.category === "jobSystem") {
+        const label = isValidThreshold(row.normal) ? row.normal : (row.level !== "-" ? `Lv.${row.level} 系統解鎖` : "系統解鎖");
+        return `<span class="desc-tag dt-job" style="padding: 2px 8px; font-size: 11.5px;">${label}</span>`;
+      }
+
+      const tiers = [
+        { label: "普通", val: row.normal, cls: "diff-normal", isAbyss: false },
+        { label: "困難", val: row.hard, cls: "diff-hard", isAbyss: false },
+        { label: "惡夢", val: row.nightmare, cls: "diff-nightmare", isAbyss: false },
+        { label: "煉獄", val: row.hell, cls: "diff-hell", isAbyss: false },
+        { label: "深淵", val: row.abyss, cls: "diff-abyss", isAbyss: true }
+      ];
+
+      const validBadges = tiers
+        .filter((t) => isValidThreshold(t.val))
+        .map((t) => {
+          const abyssNote = t.isAbyss
+            ? ` <span class="abyss-unlock-tag">（副本開啟7天後解鎖）</span>`
+            : "";
+          return `<span class="diff-chip ${t.cls}">${t.label} ${t.val}${abyssNote}</span>`;
+        });
+
+      if (validBadges.length > 0) {
+        return validBadges.join("");
+      }
+      return `<span class="desc-tag dt-job" style="padding: 2px 8px; font-size: 11.5px;">副本開放（戰力門檻待補）</span>`;
+    }
+
+    function getCountryAtDay(rows, targetDay) {
+      const countryStarts = rows.filter((r) => r.isCountryStart && r.actualDay !== null);
+      let cur = countryStarts[0];
+      let next = null;
+      for (let i = 0; i < countryStarts.length; i++) {
+        if (targetDay >= countryStarts[i].actualDay) {
+          cur = countryStarts[i];
+          next = countryStarts[i + 1] || null;
+        }
+      }
+      return { cur, next };
+    }
+
+    // =========================================================================
+    // 5. UI RENDERING
+    // =========================================================================
+    function showToast(msg) {
+      const wrap = document.getElementById("toast-wrap");
+      const el = document.createElement("div");
+      el.className = "toast-msg";
+      el.innerHTML = `<span class="dot" style="background: var(--accent-amber);"></span><span>${msg}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function renderQuickAdjustments() {
+      const grid = document.getElementById("quick-adj-grid");
+      grid.innerHTML = "";
+
+      ADJUSTABLE_COUNTRIES.forEach((country) => {
+        const meta = COUNTRY_META[country];
+        const adj = state.seasonAdjustments[country] || { dir: "advance", days: 0 };
+        const days = Math.max(0, parseInt(adj.days, 10) || 0);
+        const isAdvance = adj.dir === "advance";
+        const isActive = days > 0;
+
+        const card = document.createElement("div");
+        card.className = `adj-item ${isActive ? (isAdvance ? "is-advance" : "is-delay") : ""}`;
+
+        const selectCls = isActive ? (isAdvance ? "txt-advance" : "txt-delay") : "";
+        const inpCls = isActive ? (isAdvance ? "txt-advance" : "txt-delay") : "";
+
+        card.innerHTML = `
+          <div class="adj-item-top">
+            <span class="c-badge ${meta.cls}">${country}</span>
+            <span style="font-size: 11px; color: var(--text-secondary);">${meta.startName}</span>
+          </div>
+          <div class="adj-controls-row">
+            <select data-q-dir="${country}" aria-label="${country}補正方向" class="adj-dir-select ${selectCls}">
+              <option value="advance" ${isAdvance ? "selected" : ""}>提前 (-)</option>
+              <option value="delay" ${!isAdvance ? "selected" : ""}>延後 (+)</option>
+            </select>
+            <div class="adj-num-wrap">
+              <input type="number" min="0" max="999" value="${days}" data-q-days="${country}" aria-label="${country}補正天數" class="adj-num-input ${inpCls}" />
+              <span class="adj-unit">天</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-q-dir]").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const c = e.target.getAttribute("data-q-dir");
+          const dir = e.target.value === "delay" ? "delay" : "advance";
+          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          state.seasonAdjustments[c] = { dir, days: cur.days };
+          safeSaveState();
+          renderAll();
+        });
+      });
+
+      grid.querySelectorAll("[data-q-days]").forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          const c = e.target.getAttribute("data-q-days");
+          const val = parseInt(e.target.value, 10);
+          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          if (isNaN(val)) {
+            state.seasonAdjustments[c] = { dir: cur.dir, days: 0 };
+          } else if (val < 0) {
+            state.seasonAdjustments[c] = { dir: "advance", days: Math.abs(val) };
+          } else {
+            state.seasonAdjustments[c] = { dir: cur.dir, days: val };
+          }
+          safeSaveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderCountryFilterPills() {
+      const bar = document.getElementById("country-filter-bar");
+      bar.innerHTML = `<span class="filter-group-label">國度：</span>`;
+
+      ALL_COUNTRIES.forEach((c) => {
+        const isSelected = state.filterCountry === c;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-btn ${isSelected ? "active" : ""}`;
+
+        if (c === "全部") {
+          btn.textContent = "全部";
+        } else {
+          const meta = COUNTRY_META[c];
+          btn.innerHTML = `<span class="dot" style="background: ${meta.dot};"></span><span>${c}</span>`;
+        }
+
+        btn.addEventListener("click", () => {
+          state.filterCountry = c;
+          renderAll();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function updatePresetUI() {
+      const isStandard = ADJUSTABLE_COUNTRIES.every((c) => getSignedOffset(state.seasonAdjustments[c]) === 0);
+      const isAuthor =
+        getSignedOffset(state.seasonAdjustments["澤"]) === 0 &&
+        getSignedOffset(state.seasonAdjustments["龍"]) === 0 &&
+        getSignedOffset(state.seasonAdjustments["羽"]) === 0 &&
+        getSignedOffset(state.seasonAdjustments["哈帕迪"]) === 0 &&
+        getSignedOffset(state.seasonAdjustments["伊格尼斯"]) === -14 &&
+        getSignedOffset(state.seasonAdjustments["艾珀希"]) === -14 &&
+        getSignedOffset(state.seasonAdjustments["諾瓦"]) === -14;
+
+      const badge = document.getElementById("preset-status-badge");
+      const btnStd = document.getElementById("btn-preset-standard");
+      const btnAuth = document.getElementById("btn-preset-author");
+
+      btnStd.classList.remove("is-active");
+      btnAuth.classList.remove("is-active");
+
+      if (isStandard) {
+        badge.textContent = "目前：標準時間表（補正全 0）";
+        btnStd.classList.add("is-active");
+      } else if (isAuthor) {
+        badge.textContent = "目前：作者時間表（伊格尼斯 / 艾珀希 / 諾瓦各提前 14 天）";
+        btnAuth.classList.add("is-active");
+      } else {
+        badge.textContent = "目前：自訂補正時間表";
+      }
+    }
+
+    function renderDashboard(computed) {
+      const { startDateObj, currentServerDay, totalCumOffset, rows } = computed;
+      const startFmt = formatDateObj(startDateObj);
+
+      document.getElementById("server-start-weekday").textContent = startFmt.weekday;
+      document.getElementById("total-adj-summary").textContent = `目前總累積補正：${formatSignedBadge(totalCumOffset)}`;
+
+      // Card 1: Progress Reference
+      const dayEl = document.getElementById("dash-current-day");
+      const dayNoteEl = document.getElementById("dash-day-note");
+      if (currentServerDay >= 1) {
+        dayEl.textContent = currentServerDay;
+        dayNoteEl.textContent = `開服日：${startFmt.iso} (${startFmt.weekday})`;
+      } else {
+        dayEl.textContent = "未開服";
+        dayNoteEl.textContent = `距離開服還有 ${Math.abs(currentServerDay) + 1} 天 (${startFmt.iso})`;
+      }
+
+      // Card 2: Current Country
+      const { cur: curCountryRow, next: nextCountryRow } = getCountryAtDay(rows, currentServerDay);
+      const cMeta = COUNTRY_META[curCountryRow.country];
+      const badgeEl = document.getElementById("dash-country-badge");
+      badgeEl.textContent = `${curCountryRow.country}國`;
+      badgeEl.className = `c-badge ${cMeta.cls}`;
+
+      document.getElementById("dash-country-main").textContent =
+        currentServerDay < 1
+          ? `預備開啟：${curCountryRow.country}（${curCountryRow.name}）`
+          : `${curCountryRow.country}（${curCountryRow.name}）`;
+
+      const progFill = document.getElementById("dash-country-progress");
+      if (nextCountryRow && currentServerDay >= 1) {
+        const span = Math.max(1, nextCountryRow.actualDay - curCountryRow.actualDay);
+        const elapsed = Math.min(span, Math.max(0, currentServerDay - curCountryRow.actualDay));
+        const pct = Math.round((elapsed / span) * 100);
+        progFill.style.width = `${pct}%`;
+        document.getElementById("dash-country-sub").textContent =
+          `第 ${curCountryRow.actualDay} 天開啟 • 距「${nextCountryRow.country}」還有 ${Math.max(0, nextCountryRow.actualDay - currentServerDay)} 天`;
+      } else if (currentServerDay < 1) {
+        progFill.style.width = "0%";
+        document.getElementById("dash-country-sub").textContent = `將於第 1 天 (${startFmt.iso}) 開啟`;
+      } else {
+        progFill.style.width = "100%";
+        document.getElementById("dash-country-sub").textContent = `已抵達目前版本最終國度（第 ${curCountryRow.actualDay} 天開啟）`;
+      }
+
+      // Card 3 & Card 4: Latest Unlocked & Next Upcoming
+      const datedRows = rows.filter((r) => r.actualDay !== null);
+      const unlocked = datedRows.filter((r) => r.actualDay <= currentServerDay);
+      const upcoming = datedRows.filter((r) => r.actualDay > currentServerDay);
+
+      if (unlocked.length > 0) {
+        const latest = unlocked[unlocked.length - 1];
+        document.getElementById("dash-latest-day").textContent = `第 ${latest.actualDay} 天`;
+        document.getElementById("dash-latest-name").textContent = `[${latest.country}] ${latest.name}`;
+        document.getElementById("dash-latest-info").innerHTML = formatNodeDetailsHTML(latest);
+        document.getElementById("dash-latest-date").textContent = `已於 ${latest.actualDateISO} (${latest.actualWeekday}) 開啟`;
+      } else {
+        document.getElementById("dash-latest-day").textContent = "尚未開啟";
+        document.getElementById("dash-latest-name").textContent = "伺服器尚未開服";
+        document.getElementById("dash-latest-info").innerHTML = `<span class="desc-tag dt-job" style="padding: 2px 8px; font-size: 11.5px;">首個節點為「世界之樹」</span>`;
+        document.getElementById("dash-latest-date").textContent = `預計 ${startFmt.iso} 開服`;
+      }
+
+      if (upcoming.length > 0) {
+        const next = upcoming[0];
+        const daysLeft = next.actualDay - currentServerDay;
+        document.getElementById("dash-next-countdown").textContent = daysLeft === 1 ? "明天開啟！" : `還有 ${daysLeft} 天`;
+        document.getElementById("dash-next-name").textContent = `[${next.country}] ${next.name}`;
+        document.getElementById("dash-next-info").innerHTML = formatNodeDetailsHTML(next);
+        document.getElementById("dash-next-date").textContent = `第 ${next.actualDay} 天 • ${next.actualDateISO} (${next.actualWeekday})`;
+      } else {
+        document.getElementById("dash-next-countdown").textContent = "已全數開啟";
+        document.getElementById("dash-next-name").textContent = "時間表內所有節點均已開啟";
+        document.getElementById("dash-next-info").innerHTML = `<span class="desc-tag dt-job" style="padding: 2px 8px; font-size: 11.5px;">可調整查詢基準日預覽其他時間點</span>`;
+        document.getElementById("dash-next-date").textContent = "-";
+      }
+    }
+
+    function updateQuickLookup(computed, sourceType) {
+      const dateInput = document.getElementById("lookup-date-input");
+      const dayInput = document.getElementById("lookup-day-input");
+      const panel = document.getElementById("lookup-result-panel");
+      const startObj = computed.startDateObj;
+
+      let targetDay = null;
+      let targetDateStr = "";
+
+      if (sourceType === "date" && dateInput.value) {
+        const dt = parseISODate(dateInput.value);
+        if (dt) {
+          targetDay = diffDays(dt, startObj) + 1;
+          const fmt = formatDateObj(dt);
+          targetDateStr = `${fmt.iso} (${fmt.weekday})`;
+          dayInput.value = targetDay >= 1 ? targetDay : "";
+        }
+      } else if (sourceType === "day" && dayInput.value !== "") {
+        const dNum = parseInt(dayInput.value, 10);
+        if (!isNaN(dNum) && dNum >= 1) {
+          targetDay = dNum;
+          const dt = addDays(startObj, targetDay - 1);
+          const fmt = formatDateObj(dt);
+          targetDateStr = `${fmt.iso} (${fmt.weekday})`;
+          dateInput.value = fmt.iso;
+        }
+      } else if (dateInput.value) {
+        const dt = parseISODate(dateInput.value);
+        if (dt) {
+          targetDay = diffDays(dt, startObj) + 1;
+          const fmt = formatDateObj(dt);
+          targetDateStr = `${fmt.iso} (${fmt.weekday})`;
+          dayInput.value = targetDay >= 1 ? targetDay : "";
+        }
+      }
+
+      if (targetDay === null) {
+        panel.innerHTML = `請選擇「指定日期」或輸入「指定開服天數」，即時檢視該時間點的所處國度、最新已開啟項目（含完整難度戰力與深淵 7 天後解鎖標記）以及下一個即將開啟項目。`;
+        return;
+      }
+
+      if (targetDay < 1) {
+        panel.innerHTML = `<strong style="color: var(--accent-amber-light);">${targetDateStr}</strong> 尚未開服（距離開服還有 <strong>${Math.abs(targetDay) + 1}</strong> 天）。`;
+        return;
+      }
+
+      const { cur: curCountry } = getCountryAtDay(computed.rows, targetDay);
+      const cMeta = COUNTRY_META[curCountry.country];
+      const datedRows = computed.rows.filter((r) => r.actualDay !== null);
+      const unlocked = datedRows.filter((r) => r.actualDay <= targetDay);
+      const upcoming = datedRows.filter((r) => r.actualDay > targetDay);
+      const latest = unlocked.length > 0 ? unlocked[unlocked.length - 1] : null;
+      const next = upcoming.length > 0 ? upcoming[0] : null;
+
+      const latestCardHTML = latest
+        ? `
+          <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-emerald-light); margin-bottom: 4px;">當時最新已開啟項目（第 ${latest.actualDay} 天 • ${latest.actualDateISO}）</div>
+          <div style="font-size: 15px; font-weight: 700; color: #f8fafc;">[${latest.country}] ${latest.name}</div>
+          <div class="dash-diff-wrap">${formatNodeDetailsHTML(latest)}</div>
+        `
+        : `<div style="color: var(--text-secondary);">尚無已開啟項目</div>`;
+
+      const nextCardHTML = next
+        ? `
+          <div style="font-size: 11.5px; font-weight: 700; color: var(--accent-amber-light); margin-bottom: 4px;">下一個即將開啟（第 ${next.actualDay} 天 • 還有 ${next.actualDay - targetDay} 天 • ${next.actualDateISO}）</div>
+          <div style="font-size: 15px; font-weight: 700; color: #fef3c7;">[${next.country}] ${next.name}</div>
+          <div class="dash-diff-wrap">${formatNodeDetailsHTML(next)}</div>
+        `
+        : `<div style="color: var(--text-secondary);">時間表內所有節點均已開啟</div>`;
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+          <strong style="color: #7dd3fc; font-size: 14px;">查詢時間點：${targetDateStr} • 開服第 <span class="mono" style="color: #fcd34d; font-size: 16px;">${targetDay}</span> 天</strong>
+          <span class="c-badge ${cMeta.cls}">所處國度：${curCountry.country}（${curCountry.name}）</span>
+        </div>
+        <div class="lookup-grid">
+          <div class="lookup-subcard">${latestCardHTML}</div>
+          <div class="lookup-subcard">${nextCardHTML}</div>
+        </div>
+      `;
+    }
+
+    function renderPowerCell(val, colorHex, isAbyss = false) {
+      if (!val || val === "-") return `<span class="mono" style="color: var(--text-muted);">-</span>`;
+      if (val === "X") return `<span class="mono" style="color: rgba(100,116,139,0.55); font-size: 12px;">X</span>`;
+      const abyssBadge = isAbyss
+        ? ` <span class="abyss-unlock-tag">（副本開啟7天後解鎖）</span>`
+        : "";
+      return `<span class="mono" style="font-weight: 700; color: ${colorHex};">${val}</span>${abyssBadge}`;
+    }
+
+    function renderTable(computed) {
+      const tbody = document.getElementById("timeline-tbody");
+      tbody.innerHTML = "";
+
+      const rawQ = state.searchQuery.trim().toLowerCase();
+      const keywords = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
+
+      let anchorRowId = null;
+      for (const r of computed.rows) {
+        if (r.actualDay !== null && r.daysRemaining >= 0) {
+          anchorRowId = r.id;
+          break;
+        }
+      }
+      if (anchorRowId === null && computed.rows.length > 0) {
+        anchorRowId = computed.rows[computed.rows.length - 1].id;
+      }
+
+      const filtered = computed.rows.filter((row) => {
+        if (state.filterCountry !== "全部" && row.country !== state.filterCountry) return false;
+        if (state.filterType !== "all" && row.category !== state.filterType) return false;
+        if (state.onlyUpcoming) {
+          if (row.actualDay !== null && row.daysRemaining <= 0) return false;
+        }
+
+        if (keywords.length > 0) {
+          const haystack = [
+            row.name,
+            row.country,
+            `${row.country}國`,
+            row.normal,
+            row.hard,
+            row.nightmare,
+            row.hell,
+            row.abyss,
+            row.level !== "-" ? `lv${row.level} lv.${row.level} ${row.level}等 ${row.level}` : "",
+            row.actualDay !== null ? `第${row.actualDay}天 ${row.actualDay}天 ${row.actualDay}` : "",
+            row.actualDateISO,
+            row.actualWeekday
+          ].join(" ").toLowerCase();
+
+          for (const kw of keywords) {
+            if (!haystack.includes(kw)) return false;
+          }
+        }
+        return true;
+      });
+
+      document.getElementById("visible-count").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        const emptyTr = document.createElement("tr");
+        emptyTr.innerHTML = `
+          <td colspan="13" style="padding: 44px 16px; text-align: center; color: var(--text-secondary);">
+            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">找不到符合查詢條件的資料</div>
+            <div style="font-size: 12.5px; margin-bottom: 14px;">請嘗試更換關鍵字或重設篩選條件。</div>
+            <button type="button" id="btn-empty-reset" class="btn btn-amber">顯示全部 77 筆資料</button>
+          </td>
+        `;
+        tbody.appendChild(emptyTr);
+        const emptyResetBtn = document.getElementById("btn-empty-reset");
+        if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetFiltersOnly);
+        return;
+      }
+
+      filtered.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.id = `node-row-${row.id}`;
+        if (row.id === anchorRowId) tr.setAttribute("data-anchor-current", "true");
+
+        const classes = [];
+        if (row.isCountryStart) classes.push("row-country-start");
+        if (row.actualDay !== null) {
+          if (row.daysRemaining === 0) classes.push("row-today");
+          else if (row.daysRemaining >= 1 && row.daysRemaining <= 7) classes.push("row-soon");
+          else if (row.daysRemaining < 0) classes.push("row-past");
+        }
+        tr.className = classes.join(" ");
+
+        // 1. Status
+        let statusHTML = `<span class="status-pill st-level">等級解鎖</span>`;
+        if (row.actualDay !== null) {
+          if (row.daysRemaining < 0) statusHTML = `<span class="status-pill st-past">已開啟</span>`;
+          else if (row.daysRemaining === 0) statusHTML = `<span class="status-pill st-today">今日開啟</span>`;
+          else if (row.daysRemaining <= 7) statusHTML = `<span class="status-pill st-soon">${row.daysRemaining}天後</span>`;
+          else statusHTML = `<span class="status-pill st-future">${row.daysRemaining}天後</span>`;
+        }
+
+        // 2. Cumulative Day
+        let dayHTML = `<span class="mono" style="color: var(--text-muted);">-</span>`;
+        if (row.actualDay !== null) {
+          const delta = row.cumulativeSeasonDelta;
+          const shiftNote =
+            delta !== 0
+              ? `<span class="mono" style="display: block; font-size: 10.5px; color: ${delta < 0 ? "#6ee7b7" : "#fcd34d"};">(基準${row.baseDay} ${delta > 0 ? "+" + delta : delta})</span>`
+              : "";
+          dayHTML = `<span class="mono" style="font-weight: 800; font-size: 14px; color: ${row.daysRemaining === 0 ? "#6ee7b7" : "#f8fafc"};">第 ${row.actualDay} 天</span>${shiftNote}`;
+        }
+
+        // 3. Open Date
+        const dateHTML =
+          row.actualDay !== null
+            ? `<span class="mono" style="color: #e2e8f0;">${row.actualDateISO} (${row.actualWeekday})</span>`
+            : `<span class="mono" style="color: var(--text-muted);">-</span>`;
+
+        // 4. Level
+        const levelHTML =
+          row.level !== "-"
+            ? `<span class="mono" style="font-weight: 700; color: var(--accent-amber-light);">Lv.${row.level}</span>`
+            : `<span class="mono" style="color: var(--text-muted);">-</span>`;
+
+        // 5. Country
+        const cMeta = COUNTRY_META[row.country];
+        const countryHTML = `<span class="c-badge ${cMeta.cls}">${row.country}</span>`;
+
+        // 6. Name
+        const nameHTML = `
+          <div style="display: flex; align-items: center; gap: 6px; font-weight: 700; color: ${row.isCountryStart ? "#fde68a" : "#f1f5f9"};">
+            ${row.isCountryStart ? `<span class="pill-tag" style="padding: 1px 6px; font-size: 10px;">新國度</span>` : ""}
+            <span>${row.name}</span>
+          </div>
+        `;
+
+        // 7-11. Difficulty / Descriptive Columns
+        const isDescriptive =
+          row.normal &&
+          row.normal !== "-" &&
+          row.normal !== "X" &&
+          (row.normal.startsWith("職業等級") ||
+            row.normal === "賽季地圖" ||
+            row.normal.includes("古遺物") ||
+            row.normal.includes("幻獸"));
+
+        let diffCellsHTML = "";
+        if (isDescriptive) {
+          let dtClass = "dt-job";
+          if (row.normal === "賽季地圖") dtClass = "dt-map";
+          else if (row.normal.includes("古遺物")) dtClass = "dt-relic";
+          else if (row.normal.includes("幻獸")) dtClass = "dt-pet";
+
+          diffCellsHTML = `
+            <td colspan="5">
+              <span class="desc-tag ${dtClass}">${row.normal}</span>
+            </td>
+          `;
+        } else {
+          diffCellsHTML = `
+            <td>${renderPowerCell(row.normal, "#6ee7b7")}</td>
+            <td>${renderPowerCell(row.hard, "#7dd3fc")}</td>
+            <td>${renderPowerCell(row.nightmare, "#d8b4fe")}</td>
+            <td>${renderPowerCell(row.hell, "#fda4af")}</td>
+            <td>${renderPowerCell(row.abyss, "#fcd34d", true)}</td>
+          `;
+        }
+
+        // 12. Multiplier
+        const multHTML =
+          row.multiplier !== null
+            ? `<span class="mult-badge">${row.multiplier}x</span>`
+            : `<span class="mono" style="color: var(--text-muted);">-</span>`;
+
+        // 13. Season Adjustment (Synchronized with Top Bar)
+        let adjHTML = `<span class="mono" style="color: var(--text-muted);">-</span>`;
+        if (row.hasAdj) {
+          const adj = state.seasonAdjustments[row.country] || { dir: "advance", days: 0 };
+          const curDays = Math.max(0, parseInt(adj.days, 10) || 0);
+          const isAdvance = adj.dir === "advance";
+          const isActive = curDays > 0;
+          const cls = isActive ? (isAdvance ? "txt-advance" : "txt-delay") : "";
+
+          adjHTML = `
+            <div class="table-adj-ctrl">
+              <select data-t-dir="${row.country}" aria-label="${row.country}補正方向" class="adj-dir-select ${cls}">
+                <option value="advance" ${isAdvance ? "selected" : ""}>提前 (-)</option>
+                <option value="delay" ${!isAdvance ? "selected" : ""}>延後 (+)</option>
+              </select>
+              <input type="number" min="0" max="999" value="${curDays}" data-t-days="${row.country}" aria-label="${row.country}補正天數" class="adj-num-input ${cls}" />
+              <span style="font-size: 11px; color: var(--text-secondary);">天</span>
+            </div>
+          `;
+        } else if (row.cumulativeSeasonDelta !== 0 && row.actualDay !== null) {
+          const delta = row.cumulativeSeasonDelta;
+          const color = delta < 0 ? "#6ee7b7" : "#fcd34d";
+          adjHTML = `<span class="mono" style="font-size: 11px; color: ${color};">(累計 ${delta > 0 ? "+" + delta : delta}天)</span>`;
+        }
+
+        tr.innerHTML = `
+          <td class="center">${statusHTML}</td>
+          <td class="center">${dayHTML}</td>
+          <td>${dateHTML}</td>
+          <td class="center">${levelHTML}</td>
+          <td class="center">${countryHTML}</td>
+          <td>${nameHTML}</td>
+          ${diffCellsHTML}
+          <td class="center">${multHTML}</td>
+          <td class="center">${adjHTML}</td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      // Bidirectional sync listeners for table adjustment controls
+      tbody.querySelectorAll("[data-t-dir]").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          const c = e.target.getAttribute("data-t-dir");
+          const dir = e.target.value === "delay" ? "delay" : "advance";
+          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          state.seasonAdjustments[c] = { dir, days: cur.days };
+          safeSaveState();
+          renderAll();
+          if (cur.days > 0) {
+            showToast(`已更新「${c}」賽季補正：${formatSignedBadge(getSignedOffset(state.seasonAdjustments[c]))}`);
+          }
+        });
+      });
+
+      tbody.querySelectorAll("[data-t-days]").forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          const c = e.target.getAttribute("data-t-days");
+          const val = parseInt(e.target.value, 10);
+          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          if (isNaN(val)) {
+            state.seasonAdjustments[c] = { dir: cur.dir, days: 0 };
+          } else if (val < 0) {
+            state.seasonAdjustments[c] = { dir: "advance", days: Math.abs(val) };
+          } else {
+            state.seasonAdjustments[c] = { dir: cur.dir, days: val };
+          }
+          safeSaveState();
+          renderAll();
+          showToast(`已更新「${c}」賽季補正：${formatSignedBadge(getSignedOffset(state.seasonAdjustments[c]))}`);
+        });
+      });
+    }
+
+    function renderAll() {
+      document.getElementById("input-server-start").value = state.serverStartDate;
+      document.getElementById("input-ref-date").value = state.refDate;
+      document.getElementById("select-type-filter").value = state.filterType;
+      document.getElementById("chk-only-upcoming").checked = state.onlyUpcoming;
+
+      const clearBtn = document.getElementById("btn-clear-search");
+      clearBtn.classList.toggle("visible", state.searchQuery.length > 0);
+
+      renderQuickAdjustments();
+      renderCountryFilterPills();
+      updatePresetUI();
+
+      const computed = computeTimeline();
+      renderDashboard(computed);
+      updateQuickLookup(computed, null);
+      renderTable(computed);
+    }
+
+    // =========================================================================
+    // 6. EXPORT CSV & DOWNLOAD OFFLINE SINGLE HTML FILE
+    // =========================================================================
+    function exportToCSV() {
+      const computed = computeTimeline();
+      const headers = [
+        "狀態",
+        "累計天數",
+        "開啟日期",
+        "等級門檻",
+        "國度",
+        "各項目正名",
+        "普通",
+        "困難",
+        "惡夢",
+        "煉獄",
+        "深淵（副本開啟7天後解鎖）",
+        "金紅裝一般詞條加成倍率",
+        "賽季天數補正"
+      ];
+
+      const escapeCSV = (v) => {
+        const s = v === null || v === undefined ? "" : String(v);
+        if (s.includes(",") || s.includes('"') || s.includes("\n")) {
+          return `"${s.replace(/"/g, '""')}"`;
+        }
+        return s;
+      };
+
+      const lines = [headers.join(",")];
+      computed.rows.forEach((r) => {
+        let statusTxt = "等級解鎖";
+        if (r.actualDay !== null) {
+          if (r.daysRemaining < 0) statusTxt = "已開啟";
+          else if (r.daysRemaining === 0) statusTxt = "今日開啟";
+          else statusTxt = `${r.daysRemaining}天後`;
+        }
+        const abyssTxt = isValidThreshold(r.abyss) ? `${r.abyss}（副本開啟7天後解鎖）` : r.abyss;
+        const adjStr = r.hasAdj ? formatSignedBadge(getSignedOffset(state.seasonAdjustments[r.country])) : "";
+
+        lines.push([
+          statusTxt,
+          r.actualDay !== null ? `第 ${r.actualDay} 天` : "-",
+          r.actualDay !== null ? `${r.actualDateISO} (${r.actualWeekday})` : "-",
+          r.level,
+          r.country,
+          r.name,
+          r.normal,
+          r.hard,
+          r.nightmare,
+          r.hell,
+          abyssTxt,
+          r.multiplier !== null ? r.multiplier : "-",
+          adjStr
+        ].map(escapeCSV).join(","));
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `杖劍傳說時間表_${state.serverStartDate}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已匯出含 UTF-8 BOM 的 CSV 檔案");
+    }
+
+    function downloadOfflineHTML() {
+      const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "杖劍傳說時間表計算機.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已下載獨立離線網頁：杖劍傳說時間表計算機.html");
+    }
+
+    function resetFiltersOnly() {
+      state.filterCountry = "全部";
+      state.filterType = "all";
+      state.onlyUpcoming = false;
+      state.searchQuery = "";
+      document.getElementById("input-search").value = "";
+      renderAll();
+      showToast("已重設所有查詢與篩選條件");
+    }
+
+    // =========================================================================
+    // 7. EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      document.getElementById("input-server-start").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.serverStartDate = e.target.value;
+          safeSaveState();
+          renderAll();
+          showToast(`開服日期已更新為 ${state.serverStartDate}`);
+        }
+      });
+
+      document.getElementById("input-ref-date").addEventListener("change", (e) => {
+        if (e.target.value) {
+          state.refDate = e.target.value;
+          renderAll();
+        }
+      });
+
+      document.getElementById("btn-today-ref").addEventListener("click", () => {
+        state.refDate = getTodayISO();
+        renderAll();
+        showToast(`查詢基準日已回到今天（${state.refDate}）`);
+      });
+
+      document.getElementById("btn-apply-reverse").addEventListener("click", () => {
+        const dayVal = parseInt(document.getElementById("input-known-day").value, 10);
+        if (isNaN(dayVal) || dayVal < 1) {
+          showToast("請輸入大於或等於 1 的有效開服天數");
+          return;
+        }
+        const refObj = parseISODate(state.refDate) || new Date();
+        const calculatedStart = addDays(refObj, -(dayVal - 1));
+        const fmt = formatDateObj(calculatedStart);
+        state.serverStartDate = fmt.iso;
+        safeSaveState();
+        renderAll();
+        showToast(`已依基準日第 ${dayVal} 天反推套用開服日：${fmt.iso}`);
+      });
+
+      // Top Presets
+      document.getElementById("btn-preset-standard").addEventListener("click", () => {
+        state.seasonAdjustments = createStandardAdjustments();
+        safeSaveState();
+        renderAll();
+        showToast("已套用「標準時間表」（所有賽季補正歸零）");
+      });
+
+      document.getElementById("btn-preset-author").addEventListener("click", () => {
+        state.seasonAdjustments = createAuthorAdjustments();
+        safeSaveState();
+        renderAll();
+        showToast("已套用「作者時間表」（伊格尼斯、艾珀希、諾瓦各提前 14 天）");
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", exportToCSV);
+      document.getElementById("btn-download-html").addEventListener("click", downloadOfflineHTML);
+
+      // Quick Lookup
+      document.getElementById("lookup-date-input").addEventListener("change", () => {
+        updateQuickLookup(computeTimeline(), "date");
+      });
+      document.getElementById("lookup-day-input").addEventListener("input", () => {
+        updateQuickLookup(computeTimeline(), "day");
+      });
+
+      // Search Input with IME composition protection
+      const searchInput = document.getElementById("input-search");
+      searchInput.addEventListener("compositionstart", () => {
+        isComposingSearch = true;
+      });
+      searchInput.addEventListener("compositionend", (e) => {
+        isComposingSearch = false;
+        state.searchQuery = e.target.value;
+        renderAll();
+      });
+      searchInput.addEventListener("input", (e) => {
+        if (!isComposingSearch) {
+          state.searchQuery = e.target.value;
+          renderAll();
+        }
+      });
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          isComposingSearch = false;
+          state.searchQuery = searchInput.value;
+          renderAll();
+        }
+      });
+
+      document.getElementById("btn-exec-query").addEventListener("click", () => {
+        isComposingSearch = false;
+        state.searchQuery = searchInput.value;
+        renderAll();
+        const cnt = document.getElementById("visible-count").textContent;
+        showToast(`查詢完成，共篩選出 ${cnt} 筆項目`);
+      });
+
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        renderAll();
+        searchInput.focus();
+      });
+
+      document.getElementById("btn-reset-filters").addEventListener("click", resetFiltersOnly);
+
+      document.getElementById("select-type-filter").addEventListener("change", (e) => {
+        state.filterType = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("chk-only-upcoming").addEventListener("change", (e) => {
+        state.onlyUpcoming = e.target.checked;
+        renderAll();
+      });
+
+      document.getElementById("btn-scroll-current").addEventListener("click", () => {
+        const container = document.getElementById("table-scroll-container");
+        const anchor = container.querySelector('tr[data-anchor-current="true"]');
+        if (anchor) {
+          anchor.scrollIntoView({ behavior: "smooth", block: "center" });
+          anchor.classList.add("row-flash");
+          setTimeout(() => anchor.classList.remove("row-flash"), 1600);
+        } else {
+          showToast("目前篩選條件下無對應進度列，請先點擊「重設」");
+        }
+      });
+    }
+
+    function initApp() {
+      safeLoadState();
+      bindEvents();
+      renderAll();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

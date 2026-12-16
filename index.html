@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -946,18 +947,18 @@
           <div class="brand-title-row">
             <h1 class="brand-title">杖劍傳說時間表計算機</h1>
             <span class="pill-tag">官方全 9 國度 / 77 節點完整資料</span>
-            <span id="preset-status-badge" class="pill-tag" style="background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35);">目前：標準時間表</span>
+            <span id="preset-status-badge" class="pill-tag" style="background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35);">目前：首日服時間表（後三國各延後 14 天）</span>
           </div>
           <p class="brand-sub">精準計算開服天數、副本戰力門檻（含深淵 7 天後解鎖標記）、轉職等級、賽季地圖與金紅裝詞條倍率</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button type="button" id="btn-preset-standard" class="btn btn-amber-soft is-active">
-          標準時間表
+        <button type="button" id="btn-preset-firstday" class="btn btn-purple-soft is-active">
+          首日服時間表
         </button>
-        <button type="button" id="btn-preset-author" class="btn btn-purple-soft">
-          作者時間表
+        <button type="button" id="btn-preset-standard" class="btn btn-amber-soft">
+          標準時間表（補正全 0）
         </button>
         <button type="button" id="btn-export-csv" class="btn btn-emerald-soft">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -965,7 +966,7 @@
         </button>
         <button type="button" id="btn-download-html" class="btn btn-sky-soft">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-          下載離線網頁 (.html)
+          下載單檔網頁 (index.html)
         </button>
       </div>
     </header>
@@ -1213,83 +1214,83 @@
     // 1. COMPLETE 77-ROW DATASET (EXACT MATCH)
     // =========================================================================
     const TIMELINE_DATA = [
-      {"id":0,"baseDay":1,"level":"-","country":"森","isCountryStart":true,"name":"世界之樹","normal":"-","hard":"3.6萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":1,"baseDay":4,"level":"-","country":"山","isCountryStart":true,"name":"機神山","normal":"-","hard":"18萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":2,"baseDay":null,"level":"44","country":"山","isCountryStart":false,"name":"二轉","normal":"職業等級20等(1轉18等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":3,"baseDay":12,"level":"-","country":"澤","isCountryStart":true,"name":"海之宮遺跡","normal":"-","hard":"58萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
-      {"id":4,"baseDay":null,"level":"82","country":"澤","isCountryStart":false,"name":"三轉","normal":"職業等級48等(2轉16等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":5,"baseDay":24,"level":"100","country":"澤","isCountryStart":false,"name":"原水大社","normal":"93萬","hard":"145萬","nightmare":"205萬","hell":"X","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":6,"baseDay":26,"level":"-","country":"澤","isCountryStart":false,"name":"鯨背島","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":7,"baseDay":33,"level":"-","country":"澤","isCountryStart":false,"name":"黃泉閣","normal":"225萬","hard":"275萬","nightmare":"390萬","hell":"620萬","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":8,"baseDay":47,"level":"-","country":"龍","isCountryStart":true,"name":"風魔峽","normal":"-","hard":"235萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
-      {"id":9,"baseDay":null,"level":"106","country":"龍","isCountryStart":false,"name":"四轉","normal":"職業等級89等(3轉19等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":10,"baseDay":null,"level":"108","country":"龍","isCountryStart":false,"name":"幻獸實體化","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":11,"baseDay":null,"level":"116","country":"龍","isCountryStart":false,"name":"雙影幻境","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":12,"baseDay":60,"level":"130","country":"龍","isCountryStart":false,"name":"將軍嶺","normal":"355萬","hard":"500萬","nightmare":"600萬","hell":"X","abyss":"X","multiplier":1.5,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":13,"baseDay":61,"level":"-","country":"龍","isCountryStart":false,"name":"通天塔","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":14,"baseDay":73,"level":"-","country":"龍","isCountryStart":false,"name":"青雲觀","normal":"620萬","hard":"770萬","nightmare":"980萬","hell":"X","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":15,"baseDay":78,"level":"-","country":"龍","isCountryStart":false,"name":"道衍天機","normal":"龍國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":16,"baseDay":86,"level":"-","country":"龍","isCountryStart":false,"name":"古劍城","normal":"1000萬","hard":"1250萬","nightmare":"1580萬","hell":"X","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":17,"baseDay":92,"level":"-","country":"龍","isCountryStart":false,"name":"竹林仙君","normal":"熊貓幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":18,"baseDay":99,"level":"-","country":"龍","isCountryStart":false,"name":"仙海雲舟","normal":"1650萬","hard":"2000萬","nightmare":"2450萬","hell":"4000萬","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":19,"baseDay":114,"level":"-","country":"羽","isCountryStart":true,"name":"結晶螺旋樹","normal":"-","hard":"900萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
-      {"id":20,"baseDay":null,"level":"136","country":"羽","isCountryStart":false,"name":"五轉","normal":"職業等級180等(4轉40等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":21,"baseDay":127,"level":"160","country":"羽","isCountryStart":false,"name":"永恆花園","normal":"1250萬","hard":"1500萬","nightmare":"1800萬","hell":"2850萬","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":22,"baseDay":128,"level":"-","country":"羽","isCountryStart":false,"name":"星海巡遊","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":23,"baseDay":141,"level":"-","country":"羽","isCountryStart":false,"name":"戰淵堡壘","normal":"2000萬","hard":"2600萬","nightmare":"3000萬","hell":"4600萬","abyss":"X","multiplier":1.45,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":24,"baseDay":144,"level":"-","country":"羽","isCountryStart":false,"name":"天穹聖約","normal":"羽國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":25,"baseDay":155,"level":"-","country":"羽","isCountryStart":false,"name":"淨化之庭","normal":"3250萬","hard":"4300萬","nightmare":"5050萬","hell":"7500萬","abyss":"X","multiplier":1.65,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":26,"baseDay":159,"level":"-","country":"羽","isCountryStart":false,"name":"虹彩星靈","normal":"狐狸幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":27,"baseDay":169,"level":"-","country":"羽","isCountryStart":false,"name":"秩序神殿","normal":"5500萬","hard":"6500萬","nightmare":"8200萬","hell":"1.15億","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":28,"baseDay":174,"level":"-","country":"羽","isCountryStart":false,"name":"蒼輝古律","normal":"羽國古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":29,"baseDay":183,"level":"-","country":"羽","isCountryStart":false,"name":"烈陽尖塔","normal":"8450萬","hard":"1億","nightmare":"1.2億","hell":"1.8億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":30,"baseDay":197,"level":"-","country":"羽","isCountryStart":false,"name":"君臨之巢","normal":"1.25億","hard":"1.45億","nightmare":"1.8億","hell":"2.5億","abyss":"3.5億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":31,"baseDay":215,"level":"-","country":"哈帕迪","isCountryStart":true,"name":"奇巧鐘樓","normal":"-","hard":"2700萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":0},
-      {"id":32,"baseDay":null,"level":"172","country":"哈帕迪","isCountryStart":false,"name":"六轉","normal":"職業等級280(5轉50等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":33,"baseDay":null,"level":"180","country":"哈帕迪","isCountryStart":false,"name":"幻獸同調","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":34,"baseDay":228,"level":"190","country":"哈帕迪","isCountryStart":false,"name":"樂園海盜船","normal":"3500萬","hard":"4800萬","nightmare":"5700萬","hell":"8400萬","abyss":"X","multiplier":1.25,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":35,"baseDay":229,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕樂園","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":36,"baseDay":242,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"海皇淺艇","normal":"6200萬","hard":"7200萬","nightmare":"8700萬","hell":"1.3億","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":37,"baseDay":245,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕喜劇","normal":"哈帕迪古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":38,"baseDay":256,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"發條要塞","normal":"9100萬","hard":"1.1億","nightmare":"1.35億","hell":"1.9億","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":39,"baseDay":260,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"鬼術靈貓","normal":"貓咪幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":40,"baseDay":270,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"天象觀測站","normal":"1.45億","hard":"1.75億","nightmare":"2.1億","hell":"3.05億","abyss":"X","multiplier":1.95,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":41,"baseDay":275,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"奇景漫想","normal":"哈帕迪古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":42,"baseDay":284,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"泰坦樂氣球","normal":"2.2億","hard":"2.56億","nightmare":"3億","hell":"4.6億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":43,"baseDay":298,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"星空之城","normal":"3.15億","hard":"3.65億","nightmare":"4.35億","hell":"6.3億","abyss":"8.8億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":44,"baseDay":316,"level":"-","country":"伊格尼斯","isCountryStart":true,"name":"冰棱尖塔","normal":"-","hard":"8200萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":-14},
-      {"id":45,"baseDay":null,"level":"198","country":"伊格尼斯","isCountryStart":false,"name":"七轉","normal":"職業等級380(6轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":46,"baseDay":329,"level":"220","country":"伊格尼斯","isCountryStart":false,"name":"黑岩遺跡","normal":"1.1億","hard":"1.3億","nightmare":"1.56億","hell":"2.3億","abyss":"X","multiplier":1.25,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":47,"baseDay":330,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"霜焰之門","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":48,"baseDay":343,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"永霜聖堂","normal":"1.66億","hard":"1.92億","nightmare":"2.3億","hell":"3.5億","abyss":"X","multiplier":1.45,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":49,"baseDay":346,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"冰火幻歌","normal":"伊格尼斯古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":50,"baseDay":357,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"炎獄王座","normal":"2.4億","hard":"2.8億","nightmare":"3.4億","hell":"5億","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":51,"baseDay":371,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"月之宮殿","normal":"3.58億","hard":"4.15億","nightmare":"5億","hell":"7.5億","abyss":"X","multiplier":1.7,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":52,"baseDay":376,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"均衡聖律","normal":"伊格尼斯古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":53,"baseDay":385,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"赤炎之楔","normal":"5.14億","hard":"5.88億","nightmare":"7.2億","hell":"10.8億","abyss":"X","multiplier":1.95,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":54,"baseDay":399,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"起源之門","normal":"6.8億","hard":"7.8億","nightmare":"9.5億","hell":"13.6億","abyss":"18億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":55,"baseDay":417,"level":"-","country":"艾珀希","isCountryStart":true,"name":"颶風之柱","normal":"-","hard":"2.2億","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":-14},
-      {"id":56,"baseDay":null,"level":"230","country":"艾珀希","isCountryStart":false,"name":"八轉","normal":"職業等級480(7轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":57,"baseDay":430,"level":"250","country":"艾珀希","isCountryStart":false,"name":"潮汐靈殿","normal":"2.9億","hard":"3.5億","nightmare":"4.2億","hell":"6.2億","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":58,"baseDay":431,"level":"-","country":"艾珀希","isCountryStart":false,"name":"裏世界","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":59,"baseDay":444,"level":"-","country":"艾珀希","isCountryStart":false,"name":"焚晶融城","normal":"4.2億","hard":"5.1億","nightmare":"6.1億","hell":"9億","abyss":"X","multiplier":1.55,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":60,"baseDay":448,"level":"-","country":"艾珀希","isCountryStart":false,"name":"瓊華古契","normal":"艾珀希古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":61,"baseDay":458,"level":"-","country":"艾珀希","isCountryStart":false,"name":"磐岩鬥陣","normal":"6.6億","hard":"8.2億","nightmare":"9.7億","hell":"14億","abyss":"X","multiplier":1.75,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":62,"baseDay":472,"level":"-","country":"艾珀希","isCountryStart":false,"name":"耀光聖庭","normal":"10億","hard":"12億","nightmare":"14.5億","hell":"21.5億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":63,"baseDay":478,"level":"-","country":"艾珀希","isCountryStart":false,"name":"聖玉寶札","normal":"艾珀希古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":64,"baseDay":486,"level":"-","country":"艾珀希","isCountryStart":false,"name":"幽蝕深淵","normal":"15億","hard":"18億","nightmare":"21.7億","hell":"32.2億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":65,"baseDay":500,"level":"-","country":"艾珀希","isCountryStart":false,"name":"天隕要塞","normal":"22億","hard":"25億","nightmare":"31億","hell":"44億","abyss":"55億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":66,"baseDay":518,"level":"-","country":"諾瓦","isCountryStart":true,"name":"廢土地堡","normal":"-","hard":"5.6億","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjAuthor":-14},
-      {"id":67,"baseDay":null,"level":"260","country":"諾瓦","isCountryStart":false,"name":"九轉","normal":"職業等級580(8轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":68,"baseDay":531,"level":"280","country":"諾瓦","isCountryStart":false,"name":"火種飛船","normal":"7.3億","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":69,"baseDay":532,"level":"-","country":"諾瓦","isCountryStart":false,"name":"零號基地","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":70,"baseDay":545,"level":"-","country":"諾瓦","isCountryStart":false,"name":"脈衝信號","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":71,"baseDay":548,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":72,"baseDay":559,"level":"-","country":"諾瓦","isCountryStart":false,"name":"聚變爐心","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":73,"baseDay":573,"level":"-","country":"諾瓦","isCountryStart":false,"name":"超算中心","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":74,"baseDay":578,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":75,"baseDay":587,"level":"-","country":"諾瓦","isCountryStart":false,"name":"重裝武庫","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0},
-      {"id":76,"baseDay":601,"level":"-","country":"諾瓦","isCountryStart":false,"name":"中樞神座","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjAuthor":0}
+      {"id":0,"baseDay":1,"level":"-","country":"森","isCountryStart":true,"name":"世界之樹","normal":"-","hard":"3.6萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":false,"defaultDelay":0},
+      {"id":1,"baseDay":4,"level":"-","country":"山","isCountryStart":true,"name":"機神山","normal":"-","hard":"18萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":false,"defaultDelay":0},
+      {"id":2,"baseDay":null,"level":"44","country":"山","isCountryStart":false,"name":"二轉","normal":"職業等級20等(1轉18等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":3,"baseDay":12,"level":"-","country":"澤","isCountryStart":true,"name":"海之宮遺跡","normal":"-","hard":"58萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"defaultDelay":0},
+      {"id":4,"baseDay":null,"level":"82","country":"澤","isCountryStart":false,"name":"三轉","normal":"職業等級48等(2轉16等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":5,"baseDay":24,"level":"100","country":"澤","isCountryStart":false,"name":"原水大社","normal":"93萬","hard":"145萬","nightmare":"205萬","hell":"X","abyss":"X","multiplier":1.6,"hasAdj":false,"defaultDelay":0},
+      {"id":6,"baseDay":26,"level":"-","country":"澤","isCountryStart":false,"name":"鯨背島","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":7,"baseDay":33,"level":"-","country":"澤","isCountryStart":false,"name":"黃泉閣","normal":"225萬","hard":"275萬","nightmare":"390萬","hell":"620萬","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":8,"baseDay":47,"level":"-","country":"龍","isCountryStart":true,"name":"風魔峽","normal":"-","hard":"235萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"defaultDelay":0},
+      {"id":9,"baseDay":null,"level":"106","country":"龍","isCountryStart":false,"name":"四轉","normal":"職業等級89等(3轉19等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":10,"baseDay":null,"level":"108","country":"龍","isCountryStart":false,"name":"幻獸實體化","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":11,"baseDay":null,"level":"116","country":"龍","isCountryStart":false,"name":"雙影幻境","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":12,"baseDay":60,"level":"130","country":"龍","isCountryStart":false,"name":"將軍嶺","normal":"355萬","hard":"500萬","nightmare":"600萬","hell":"X","abyss":"X","multiplier":1.5,"hasAdj":false,"defaultDelay":0},
+      {"id":13,"baseDay":61,"level":"-","country":"龍","isCountryStart":false,"name":"通天塔","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":14,"baseDay":73,"level":"-","country":"龍","isCountryStart":false,"name":"青雲觀","normal":"620萬","hard":"770萬","nightmare":"980萬","hell":"X","abyss":"X","multiplier":1.8,"hasAdj":false,"defaultDelay":0},
+      {"id":15,"baseDay":78,"level":"-","country":"龍","isCountryStart":false,"name":"道衍天機","normal":"龍國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":16,"baseDay":86,"level":"-","country":"龍","isCountryStart":false,"name":"古劍城","normal":"1000萬","hard":"1250萬","nightmare":"1580萬","hell":"X","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":17,"baseDay":92,"level":"-","country":"龍","isCountryStart":false,"name":"竹林仙君","normal":"熊貓幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":18,"baseDay":99,"level":"-","country":"龍","isCountryStart":false,"name":"仙海雲舟","normal":"1650萬","hard":"2000萬","nightmare":"2450萬","hell":"4000萬","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":19,"baseDay":114,"level":"-","country":"羽","isCountryStart":true,"name":"結晶螺旋樹","normal":"-","hard":"900萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"defaultDelay":0},
+      {"id":20,"baseDay":null,"level":"136","country":"羽","isCountryStart":false,"name":"五轉","normal":"職業等級180等(4轉40等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":21,"baseDay":127,"level":"160","country":"羽","isCountryStart":false,"name":"永恆花園","normal":"1250萬","hard":"1500萬","nightmare":"1800萬","hell":"2850萬","abyss":"X","multiplier":1.3,"hasAdj":false,"defaultDelay":0},
+      {"id":22,"baseDay":128,"level":"-","country":"羽","isCountryStart":false,"name":"星海巡遊","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":23,"baseDay":141,"level":"-","country":"羽","isCountryStart":false,"name":"戰淵堡壘","normal":"2000萬","hard":"2600萬","nightmare":"3000萬","hell":"4600萬","abyss":"X","multiplier":1.45,"hasAdj":false,"defaultDelay":0},
+      {"id":24,"baseDay":144,"level":"-","country":"羽","isCountryStart":false,"name":"天穹聖約","normal":"羽國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":25,"baseDay":155,"level":"-","country":"羽","isCountryStart":false,"name":"淨化之庭","normal":"3250萬","hard":"4300萬","nightmare":"5050萬","hell":"7500萬","abyss":"X","multiplier":1.65,"hasAdj":false,"defaultDelay":0},
+      {"id":26,"baseDay":159,"level":"-","country":"羽","isCountryStart":false,"name":"虹彩星靈","normal":"狐狸幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":27,"baseDay":169,"level":"-","country":"羽","isCountryStart":false,"name":"秩序神殿","normal":"5500萬","hard":"6500萬","nightmare":"8200萬","hell":"1.15億","abyss":"X","multiplier":1.8,"hasAdj":false,"defaultDelay":0},
+      {"id":28,"baseDay":174,"level":"-","country":"羽","isCountryStart":false,"name":"蒼輝古律","normal":"羽國古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":29,"baseDay":183,"level":"-","country":"羽","isCountryStart":false,"name":"烈陽尖塔","normal":"8450萬","hard":"1億","nightmare":"1.2億","hell":"1.8億","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":30,"baseDay":197,"level":"-","country":"羽","isCountryStart":false,"name":"君臨之巢","normal":"1.25億","hard":"1.45億","nightmare":"1.8億","hell":"2.5億","abyss":"3.5億","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":31,"baseDay":215,"level":"-","country":"哈帕迪","isCountryStart":true,"name":"奇巧鐘樓","normal":"-","hard":"2700萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"defaultDelay":0},
+      {"id":32,"baseDay":null,"level":"172","country":"哈帕迪","isCountryStart":false,"name":"六轉","normal":"職業等級280(5轉50等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":33,"baseDay":null,"level":"180","country":"哈帕迪","isCountryStart":false,"name":"幻獸同調","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":34,"baseDay":228,"level":"190","country":"哈帕迪","isCountryStart":false,"name":"樂園海盜船","normal":"3500萬","hard":"4800萬","nightmare":"5700萬","hell":"8400萬","abyss":"X","multiplier":1.25,"hasAdj":false,"defaultDelay":0},
+      {"id":35,"baseDay":229,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕樂園","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":36,"baseDay":242,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"海皇淺艇","normal":"6200萬","hard":"7200萬","nightmare":"8700萬","hell":"1.3億","abyss":"X","multiplier":1.6,"hasAdj":false,"defaultDelay":0},
+      {"id":37,"baseDay":245,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕喜劇","normal":"哈帕迪古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":38,"baseDay":256,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"發條要塞","normal":"9100萬","hard":"1.1億","nightmare":"1.35億","hell":"1.9億","abyss":"X","multiplier":1.8,"hasAdj":false,"defaultDelay":0},
+      {"id":39,"baseDay":260,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"鬼術靈貓","normal":"貓咪幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":40,"baseDay":270,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"天象觀測站","normal":"1.45億","hard":"1.75億","nightmare":"2.1億","hell":"3.05億","abyss":"X","multiplier":1.95,"hasAdj":false,"defaultDelay":0},
+      {"id":41,"baseDay":275,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"奇景漫想","normal":"哈帕迪古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":42,"baseDay":284,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"泰坦樂氣球","normal":"2.2億","hard":"2.56億","nightmare":"3億","hell":"4.6億","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":43,"baseDay":298,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"星空之城","normal":"3.15億","hard":"3.65億","nightmare":"4.35億","hell":"6.3億","abyss":"8.8億","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":44,"baseDay":316,"level":"-","country":"伊格尼斯","isCountryStart":true,"name":"冰棱尖塔","normal":"-","hard":"8200萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"defaultDelay":14},
+      {"id":45,"baseDay":null,"level":"198","country":"伊格尼斯","isCountryStart":false,"name":"七轉","normal":"職業等級380(6轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":46,"baseDay":329,"level":"220","country":"伊格尼斯","isCountryStart":false,"name":"黑岩遺跡","normal":"1.1億","hard":"1.3億","nightmare":"1.56億","hell":"2.3億","abyss":"X","multiplier":1.25,"hasAdj":false,"defaultDelay":0},
+      {"id":47,"baseDay":330,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"霜焰之門","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":48,"baseDay":343,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"永霜聖堂","normal":"1.66億","hard":"1.92億","nightmare":"2.3億","hell":"3.5億","abyss":"X","multiplier":1.45,"hasAdj":false,"defaultDelay":0},
+      {"id":49,"baseDay":346,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"冰火幻歌","normal":"伊格尼斯古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":50,"baseDay":357,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"炎獄王座","normal":"2.4億","hard":"2.8億","nightmare":"3.4億","hell":"5億","abyss":"X","multiplier":1.6,"hasAdj":false,"defaultDelay":0},
+      {"id":51,"baseDay":371,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"月之宮殿","normal":"3.58億","hard":"4.15億","nightmare":"5億","hell":"7.5億","abyss":"X","multiplier":1.7,"hasAdj":false,"defaultDelay":0},
+      {"id":52,"baseDay":376,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"均衡聖律","normal":"伊格尼斯古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":53,"baseDay":385,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"赤炎之楔","normal":"5.14億","hard":"5.88億","nightmare":"7.2億","hell":"10.8億","abyss":"X","multiplier":1.95,"hasAdj":false,"defaultDelay":0},
+      {"id":54,"baseDay":399,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"起源之門","normal":"6.8億","hard":"7.8億","nightmare":"9.5億","hell":"13.6億","abyss":"18億","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":55,"baseDay":417,"level":"-","country":"艾珀希","isCountryStart":true,"name":"颶風之柱","normal":"-","hard":"2.2億","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"defaultDelay":14},
+      {"id":56,"baseDay":null,"level":"230","country":"艾珀希","isCountryStart":false,"name":"八轉","normal":"職業等級480(7轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":57,"baseDay":430,"level":"250","country":"艾珀希","isCountryStart":false,"name":"潮汐靈殿","normal":"2.9億","hard":"3.5億","nightmare":"4.2億","hell":"6.2億","abyss":"X","multiplier":1.3,"hasAdj":false,"defaultDelay":0},
+      {"id":58,"baseDay":431,"level":"-","country":"艾珀希","isCountryStart":false,"name":"裏世界","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":59,"baseDay":444,"level":"-","country":"艾珀希","isCountryStart":false,"name":"焚晶融城","normal":"4.2億","hard":"5.1億","nightmare":"6.1億","hell":"9億","abyss":"X","multiplier":1.55,"hasAdj":false,"defaultDelay":0},
+      {"id":60,"baseDay":448,"level":"-","country":"艾珀希","isCountryStart":false,"name":"瓊華古契","normal":"艾珀希古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":61,"baseDay":458,"level":"-","country":"艾珀希","isCountryStart":false,"name":"磐岩鬥陣","normal":"6.6億","hard":"8.2億","nightmare":"9.7億","hell":"14億","abyss":"X","multiplier":1.75,"hasAdj":false,"defaultDelay":0},
+      {"id":62,"baseDay":472,"level":"-","country":"艾珀希","isCountryStart":false,"name":"耀光聖庭","normal":"10億","hard":"12億","nightmare":"14.5億","hell":"21.5億","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":63,"baseDay":478,"level":"-","country":"艾珀希","isCountryStart":false,"name":"聖玉寶札","normal":"艾珀希古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":64,"baseDay":486,"level":"-","country":"艾珀希","isCountryStart":false,"name":"幽蝕深淵","normal":"15億","hard":"18億","nightmare":"21.7億","hell":"32.2億","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":65,"baseDay":500,"level":"-","country":"艾珀希","isCountryStart":false,"name":"天隕要塞","normal":"22億","hard":"25億","nightmare":"31億","hell":"44億","abyss":"55億","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":66,"baseDay":518,"level":"-","country":"諾瓦","isCountryStart":true,"name":"廢土地堡","normal":"-","hard":"5.6億","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"defaultDelay":14},
+      {"id":67,"baseDay":null,"level":"260","country":"諾瓦","isCountryStart":false,"name":"九轉","normal":"職業等級580(8轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":68,"baseDay":531,"level":"280","country":"諾瓦","isCountryStart":false,"name":"火種飛船","normal":"7.3億","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":69,"baseDay":532,"level":"-","country":"諾瓦","isCountryStart":false,"name":"零號基地","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":70,"baseDay":545,"level":"-","country":"諾瓦","isCountryStart":false,"name":"脈衝信號","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":71,"baseDay":548,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":72,"baseDay":559,"level":"-","country":"諾瓦","isCountryStart":false,"name":"聚變爐心","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":73,"baseDay":573,"level":"-","country":"諾瓦","isCountryStart":false,"name":"超算中心","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":74,"baseDay":578,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"defaultDelay":0},
+      {"id":75,"baseDay":587,"level":"-","country":"諾瓦","isCountryStart":false,"name":"重裝武庫","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"X","multiplier":2.0,"hasAdj":false,"defaultDelay":0},
+      {"id":76,"baseDay":601,"level":"-","country":"諾瓦","isCountryStart":false,"name":"中樞神座","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":2.0,"hasAdj":false,"defaultDelay":0}
     ];
 
     const COUNTRY_META = {
@@ -1307,7 +1308,7 @@
     const ADJUSTABLE_COUNTRIES = ["澤", "龍", "羽", "哈帕迪", "伊格尼斯", "艾珀希", "諾瓦"];
     const ALL_COUNTRIES = ["全部", "森", "山", "澤", "龍", "羽", "哈帕迪", "伊格尼斯", "艾珀希", "諾瓦"];
     const WEEKDAYS_ZH = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-    const STORAGE_KEY = "staff_sword_timeline_v4";
+    const STORAGE_KEY = "zhangjian_timeline_v3";
 
     // =========================================================================
     // 2. SAFE STORAGE & APPLICATION STATE
@@ -1323,16 +1324,16 @@
     function createStandardAdjustments() {
       const map = {};
       ADJUSTABLE_COUNTRIES.forEach((c) => {
-        map[c] = { dir: "advance", days: 0 };
+        map[c] = { dir: "delay", days: 0 };
       });
       return map;
     }
 
-    function createAuthorAdjustments() {
+    function createFirstDayServerAdjustments() {
       const map = {};
       TIMELINE_DATA.forEach((row) => {
         if (row.hasAdj) {
-          const v = row.adjAuthor || 0;
+          const v = row.defaultDelay || 0;
           map[row.country] = {
             dir: v < 0 ? "advance" : "delay",
             days: Math.abs(v)
@@ -1344,8 +1345,8 @@
 
     /**
      * Signed offset calculation:
-     *   dir === 'advance' (提前) => -days
      *   dir === 'delay'   (延後) => +days
+     *   dir === 'advance' (提前) => -days
      */
     function getSignedOffset(adj) {
       if (!adj) return 0;
@@ -1356,9 +1357,9 @@
 
     function formatSignedBadge(signed) {
       if (!signed || signed === 0) return "0 天";
-      return signed < 0
-        ? `提前 ${Math.abs(signed)} 天 (-${Math.abs(signed)})`
-        : `延後 ${signed} 天 (+${signed})`;
+      return signed > 0
+        ? `延後 ${signed} 天 (+${signed})`
+        : `提前 ${Math.abs(signed)} 天 (-${Math.abs(signed)})`;
     }
 
     let isComposingSearch = false;
@@ -1366,7 +1367,7 @@
     const state = {
       serverStartDate: "2025-07-15",
       refDate: getTodayISO(),
-      seasonAdjustments: createStandardAdjustments(),
+      seasonAdjustments: createFirstDayServerAdjustments(),
       filterCountry: "全部",
       filterType: "all",
       onlyUpcoming: false,
@@ -1577,7 +1578,7 @@
 
       ADJUSTABLE_COUNTRIES.forEach((country) => {
         const meta = COUNTRY_META[country];
-        const adj = state.seasonAdjustments[country] || { dir: "advance", days: 0 };
+        const adj = state.seasonAdjustments[country] || { dir: "delay", days: 0 };
         const days = Math.max(0, parseInt(adj.days, 10) || 0);
         const isAdvance = adj.dir === "advance";
         const isActive = days > 0;
@@ -1595,8 +1596,8 @@
           </div>
           <div class="adj-controls-row">
             <select data-q-dir="${country}" aria-label="${country}補正方向" class="adj-dir-select ${selectCls}">
-              <option value="advance" ${isAdvance ? "selected" : ""}>提前 (-)</option>
               <option value="delay" ${!isAdvance ? "selected" : ""}>延後 (+)</option>
+              <option value="advance" ${isAdvance ? "selected" : ""}>提前 (-)</option>
             </select>
             <div class="adj-num-wrap">
               <input type="number" min="0" max="999" value="${days}" data-q-days="${country}" aria-label="${country}補正天數" class="adj-num-input ${inpCls}" />
@@ -1610,8 +1611,8 @@
       grid.querySelectorAll("[data-q-dir]").forEach((sel) => {
         sel.addEventListener("change", (e) => {
           const c = e.target.getAttribute("data-q-dir");
-          const dir = e.target.value === "delay" ? "delay" : "advance";
-          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          const dir = e.target.value === "advance" ? "advance" : "delay";
+          const cur = state.seasonAdjustments[c] || { dir: "delay", days: 0 };
           state.seasonAdjustments[c] = { dir, days: cur.days };
           safeSaveState();
           renderAll();
@@ -1622,7 +1623,7 @@
         inp.addEventListener("change", (e) => {
           const c = e.target.getAttribute("data-q-days");
           const val = parseInt(e.target.value, 10);
-          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          const cur = state.seasonAdjustments[c] || { dir: "delay", days: 0 };
           if (isNaN(val)) {
             state.seasonAdjustments[c] = { dir: cur.dir, days: 0 };
           } else if (val < 0) {
@@ -1663,28 +1664,28 @@
 
     function updatePresetUI() {
       const isStandard = ADJUSTABLE_COUNTRIES.every((c) => getSignedOffset(state.seasonAdjustments[c]) === 0);
-      const isAuthor =
+      const isFirstDay =
         getSignedOffset(state.seasonAdjustments["澤"]) === 0 &&
         getSignedOffset(state.seasonAdjustments["龍"]) === 0 &&
         getSignedOffset(state.seasonAdjustments["羽"]) === 0 &&
         getSignedOffset(state.seasonAdjustments["哈帕迪"]) === 0 &&
-        getSignedOffset(state.seasonAdjustments["伊格尼斯"]) === -14 &&
-        getSignedOffset(state.seasonAdjustments["艾珀希"]) === -14 &&
-        getSignedOffset(state.seasonAdjustments["諾瓦"]) === -14;
+        getSignedOffset(state.seasonAdjustments["伊格尼斯"]) === 14 &&
+        getSignedOffset(state.seasonAdjustments["艾珀希"]) === 14 &&
+        getSignedOffset(state.seasonAdjustments["諾瓦"]) === 14;
 
       const badge = document.getElementById("preset-status-badge");
+      const btnFirstDay = document.getElementById("btn-preset-firstday");
       const btnStd = document.getElementById("btn-preset-standard");
-      const btnAuth = document.getElementById("btn-preset-author");
 
+      btnFirstDay.classList.remove("is-active");
       btnStd.classList.remove("is-active");
-      btnAuth.classList.remove("is-active");
 
-      if (isStandard) {
+      if (isFirstDay) {
+        badge.textContent = "目前：首日服時間表（伊格尼斯 / 艾珀希 / 諾瓦各延後 14 天）";
+        btnFirstDay.classList.add("is-active");
+      } else if (isStandard) {
         badge.textContent = "目前：標準時間表（補正全 0）";
         btnStd.classList.add("is-active");
-      } else if (isAuthor) {
-        badge.textContent = "目前：作者時間表（伊格尼斯 / 艾珀希 / 諾瓦各提前 14 天）";
-        btnAuth.classList.add("is-active");
       } else {
         badge.textContent = "目前：自訂補正時間表";
       }
@@ -2024,7 +2025,7 @@
         // 13. Season Adjustment (Synchronized with Top Bar)
         let adjHTML = `<span class="mono" style="color: var(--text-muted);">-</span>`;
         if (row.hasAdj) {
-          const adj = state.seasonAdjustments[row.country] || { dir: "advance", days: 0 };
+          const adj = state.seasonAdjustments[row.country] || { dir: "delay", days: 0 };
           const curDays = Math.max(0, parseInt(adj.days, 10) || 0);
           const isAdvance = adj.dir === "advance";
           const isActive = curDays > 0;
@@ -2033,8 +2034,8 @@
           adjHTML = `
             <div class="table-adj-ctrl">
               <select data-t-dir="${row.country}" aria-label="${row.country}補正方向" class="adj-dir-select ${cls}">
-                <option value="advance" ${isAdvance ? "selected" : ""}>提前 (-)</option>
                 <option value="delay" ${!isAdvance ? "selected" : ""}>延後 (+)</option>
+                <option value="advance" ${isAdvance ? "selected" : ""}>提前 (-)</option>
               </select>
               <input type="number" min="0" max="999" value="${curDays}" data-t-days="${row.country}" aria-label="${row.country}補正天數" class="adj-num-input ${cls}" />
               <span style="font-size: 11px; color: var(--text-secondary);">天</span>
@@ -2065,8 +2066,8 @@
       tbody.querySelectorAll("[data-t-dir]").forEach((sel) => {
         sel.addEventListener("change", (e) => {
           const c = e.target.getAttribute("data-t-dir");
-          const dir = e.target.value === "delay" ? "delay" : "advance";
-          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          const dir = e.target.value === "advance" ? "advance" : "delay";
+          const cur = state.seasonAdjustments[c] || { dir: "delay", days: 0 };
           state.seasonAdjustments[c] = { dir, days: cur.days };
           safeSaveState();
           renderAll();
@@ -2080,7 +2081,7 @@
         inp.addEventListener("change", (e) => {
           const c = e.target.getAttribute("data-t-days");
           const val = parseInt(e.target.value, 10);
-          const cur = state.seasonAdjustments[c] || { dir: "advance", days: 0 };
+          const cur = state.seasonAdjustments[c] || { dir: "delay", days: 0 };
           if (isNaN(val)) {
             state.seasonAdjustments[c] = { dir: cur.dir, days: 0 };
           } else if (val < 0) {
@@ -2189,12 +2190,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "杖劍傳說時間表計算機.html";
+      a.download = "index.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("已下載獨立離線網頁：杖劍傳說時間表計算機.html");
+      showToast("已下載可直接上傳至 GitHub 的網站首頁檔：index.html");
     }
 
     function resetFiltersOnly() {
@@ -2249,11 +2250,18 @@
       });
 
       // Top Presets
+      document.getElementById("btn-preset-firstday").addEventListener("click", () => {
+        state.seasonAdjustments = createFirstDayServerAdjustments();
+        safeSaveState();
+        renderAll();
+        showToast("已套用「首日服時間表」（伊格尼斯、艾珀希、諾瓦各延後 14 天）");
+      });
+
       document.getElementById("btn-preset-standard").addEventListener("click", () => {
         state.seasonAdjustments = createStandardAdjustments();
         safeSaveState();
         renderAll();
-        showToast("已套用「標準時間表」（所有賽季補正歸零）");
+        showToast("已套用「標準時間表（補正全 0）」");
       });
 
       document.getElementById("btn-preset-author").addEventListener("click", () => {
@@ -2353,3 +2361,4 @@
   </script>
 </body>
 </html>
+```

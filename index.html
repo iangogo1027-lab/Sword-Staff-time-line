@@ -1217,7 +1217,7 @@
     };
 
     const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-    const STORAGE_KEY = "zhangjian_timeline_v5_day1_default";
+    const STORAGE_KEY = "zj_timeline_v6";
 
     function createDay1ServerAdjustments() {
       return {
@@ -1262,26 +1262,26 @@
       const m = parseInt(parts[1], 10) - 1;
       const d = parseInt(parts[2], 10);
       if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
-      return new Date(y, m, d, 12, 0, 0, 0);
+      return new Date(Date.UTC(y, m, d));
     }
 
     function addDays(dateObj, days) {
       const res = new Date(dateObj.getTime());
-      res.setDate(res.getDate() + days);
+      res.setUTCDate(res.getUTCDate() + days);
       return res;
     }
 
     function diffDays(targetDate, baseDate) {
-      const t = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate(), 12, 0, 0, 0);
-      const b = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), 12, 0, 0, 0);
-      return Math.round((t.getTime() - b.getTime()) / 86400000);
+      const t = Date.UTC(targetDate.getUTCFullYear(), targetDate.getUTCMonth(), targetDate.getUTCDate());
+      const b = Date.UTC(baseDate.getUTCFullYear(), baseDate.getUTCMonth(), baseDate.getUTCDate());
+      return Math.round((t - b) / 86400000);
     }
 
     function formatDateObj(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      const wd = WEEKDAYS[dateObj.getDay()];
+      const y = dateObj.getUTCFullYear();
+      const m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getUTCDate()).padStart(2, "0");
+      const wd = WEEKDAYS[dateObj.getUTCDay()];
       return {
         iso: `${y}-${m}-${d}`,
         display: `${y}-${m}-${d} (${wd})`,
@@ -1613,10 +1613,15 @@
         const dir = val < 0 ? "advance" : "delay";
         const absDays = Math.abs(val);
         const startRow = computed.rows.find((r) => r.country === country && r.isCountryStart);
+        const cumVal = startRow ? startRow.cumulativeOffset : 0;
         const badgeCls = COUNTRY_BADGE_CLASS[country] || "c-forest";
 
         const boxStateCls = val < 0 ? "is-advance" : val > 0 ? "is-delay" : "";
         const txtStateCls = val < 0 ? "txt-advance" : val > 0 ? "txt-delay" : "";
+        const singleBadgeColor = val < 0 ? "#6ee7b7" : val > 0 ? "#fcd34d" : "#94a3b8";
+        const cumBadgeColor = cumVal < 0 ? "#6ee7b7" : cumVal > 0 ? "#fcd34d" : "#94a3b8";
+        const singleLabel = val < 0 ? `提前 ${absDays} 天` : val > 0 ? `延後 ${absDays} 天` : "0 天";
+        const cumLabel = cumVal > 0 ? `+${cumVal} 天` : `${cumVal} 天`;
 
         html += `
           <div class="adj-item ${boxStateCls}">
@@ -1633,6 +1638,10 @@
                 <input type="number" min="0" max="365" value="${absDays}" class="adj-num-input ${txtStateCls}" data-country="${escapeHTML(country)}" aria-label="${escapeHTML(country)}補正天數" />
                 <span class="adj-unit">天</span>
               </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; font-family: var(--font-mono); padding-top: 2px; border-top: 1px solid var(--border-soft);">
+              <span style="color: ${singleBadgeColor};">單國：${singleLabel}</span>
+              <span style="color: ${cumBadgeColor};">累計：${cumLabel}</span>
             </div>
           </div>
         `;
@@ -1911,7 +1920,7 @@
           : `<span style="color: var(--text-muted);">-</span>`;
 
         // Season adjustment cell (synchronized two-way with top cards)
-        let adjCellHTML = `<span style="color: var(--text-muted);">-</span>`;
+        let adjCellHTML = `<span style="color: var(--text-muted);">—</span>`;
         if (r.hasAdj) {
           const dir = r.adjVal < 0 ? "advance" : "delay";
           const absDays = Math.abs(r.adjVal);

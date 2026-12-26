@@ -1151,7 +1151,7 @@
 
       <!-- Live Match Counter Banner right below search bar -->
       <div id="searchCountBanner" class="search-count-banner">
-        <span>共找到 <strong id="bannerMatchCount" class="mono" style="font-size: 15px; color: #ffffff;">77</strong> 筆符合條件的項目（總計 77 筆）</span>
+        <span>共找到 <strong id="bannerMatchCount" class="mono" style="font-size: 15px; color: #ffffff;">77</strong> 筆符合條件的項目（總計 <span id="totalCountBanner">77</span> 筆）</span>
         <span id="activeFilterSummary" style="font-size: 12px; color: #cbd5e1;">目前顯示全部項目</span>
       </div>
     </section>
@@ -1160,7 +1160,7 @@
     <section class="card table-card">
       <div class="table-meta-bar">
         <div>
-          表格顯示：<strong id="tableVisibleCount" class="mono" style="color: var(--accent-amber-light);">77</strong> / 77 筆節點
+          表格顯示：<strong id="tableVisibleCount" class="mono" style="color: var(--accent-amber-light);">77</strong> / <span id="totalCountTable">77</span> 筆節點
         </div>
         <div class="legend-list">
           <span class="legend-item"><span class="legend-swatch" style="background: rgba(16, 185, 129, 0.55); border: 1px solid #10b981;"></span>今日開啟</span>
@@ -1207,14 +1207,14 @@
                           {"id":2,"baseDay":null,"level":"44","country":"山","isCountryStart":false,"name":"二轉","normal":"職業等級20等(1轉18等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":3,"baseDay":12,"level":"-","country":"澤","isCountryStart":true,"name":"海之宮遺跡","normal":"-","hard":"58萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjDay1Server":0},
                           {"id":4,"baseDay":null,"level":"82","country":"澤","isCountryStart":false,"name":"三轉","normal":"職業等級48等(2轉16等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":5,"baseDay":24,"level":"100","country":"澤","isCountryStart":false,"name":"原水大社","normal":"93萬","hard":"145萬","nightmare":"205萬","hell":"X","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":5,"baseDay":24,"level":"100","country":"澤","isCountryStart":false,"name":"源水大社","normal":"93萬","hard":"145萬","nightmare":"205萬","hell":"X","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":6,"baseDay":26,"level":"-","country":"澤","isCountryStart":false,"name":"鯨背島","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":7,"baseDay":33,"level":"-","country":"澤","isCountryStart":false,"name":"黃泉閣","normal":"225萬","hard":"275萬","nightmare":"390萬","hell":"620萬","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":8,"baseDay":47,"level":"-","country":"龍","isCountryStart":true,"name":"風魔峽","normal":"-","hard":"235萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjDay1Server":0},
+                          {"id":8,"baseDay":47,"level":"-","country":"龍","isCountryStart":true,"name":"封魔峽","normal":"-","hard":"235萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjDay1Server":0},
                           {"id":9,"baseDay":null,"level":"106","country":"龍","isCountryStart":false,"name":"四轉","normal":"職業等級89等(3轉19等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":10,"baseDay":null,"level":"108","country":"龍","isCountryStart":false,"name":"幻獸實體化","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":11,"baseDay":null,"level":"116","country":"龍","isCountryStart":false,"name":"雙影幻境","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":12,"baseDay":60,"level":"130","country":"龍","isCountryStart":false,"name":"將軍嶺","normal":"355萬","hard":"500萬","nightmare":"600萬","hell":"X","abyss":"X","multiplier":1.5,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":12,"baseDay":60,"level":"130","country":"龍","isCountryStart":false,"name":"將軍陵","normal":"355萬","hard":"500萬","nightmare":"600萬","hell":"X","abyss":"X","multiplier":1.5,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":13,"baseDay":61,"level":"-","country":"龍","isCountryStart":false,"name":"通天塔","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":14,"baseDay":73,"level":"-","country":"龍","isCountryStart":false,"name":"青雲觀","normal":"620萬","hard":"770萬","nightmare":"980萬","hell":"X","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":15,"baseDay":78,"level":"-","country":"龍","isCountryStart":false,"name":"道衍天機","normal":"龍國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
@@ -1223,7 +1223,7 @@
                           {"id":18,"baseDay":99,"level":"-","country":"龍","isCountryStart":false,"name":"仙海雲舟","normal":"1650萬","hard":"2000萬","nightmare":"2450萬","hell":"4000萬","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":19,"baseDay":114,"level":"-","country":"羽","isCountryStart":true,"name":"結晶螺旋樹","normal":"-","hard":"900萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjDay1Server":0},
                           {"id":20,"baseDay":null,"level":"136","country":"羽","isCountryStart":false,"name":"五轉","normal":"職業等級180等(4轉40等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":21,"baseDay":127,"level":"160","country":"羽","isCountryStart":false,"name":"永恆花園","normal":"1250萬","hard":"1500萬","nightmare":"1800萬","hell":"2850萬","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":21,"baseDay":127,"level":"160","country":"羽","isCountryStart":false,"name":"永恆花庭","normal":"1250萬","hard":"1500萬","nightmare":"1800萬","hell":"2850萬","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":22,"baseDay":128,"level":"-","country":"羽","isCountryStart":false,"name":"星海巡遊","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":23,"baseDay":141,"level":"-","country":"羽","isCountryStart":false,"name":"戰淵堡壘","normal":"2000萬","hard":"2600萬","nightmare":"3000萬","hell":"4600萬","abyss":"X","multiplier":1.45,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":24,"baseDay":144,"level":"-","country":"羽","isCountryStart":false,"name":"天穹聖約","normal":"羽國古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
@@ -1238,15 +1238,15 @@
                           {"id":33,"baseDay":null,"level":"180","country":"哈帕迪","isCountryStart":false,"name":"幻獸同調","normal":"-","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":34,"baseDay":228,"level":"190","country":"哈帕迪","isCountryStart":false,"name":"樂園海盜船","normal":"3500萬","hard":"4800萬","nightmare":"5700萬","hell":"8400萬","abyss":"X","multiplier":1.25,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":35,"baseDay":229,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕樂園","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":36,"baseDay":242,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"海皇淺艇","normal":"6200萬","hard":"7200萬","nightmare":"8700萬","hell":"1.3億","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":36,"baseDay":242,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"海皇潛艇","normal":"6200萬","hard":"7200萬","nightmare":"8700萬","hell":"1.3億","abyss":"X","multiplier":1.6,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":37,"baseDay":245,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"荒誕喜劇","normal":"哈帕迪古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":38,"baseDay":256,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"發條要塞","normal":"9100萬","hard":"1.1億","nightmare":"1.35億","hell":"1.9億","abyss":"X","multiplier":1.8,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":39,"baseDay":260,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"鬼術靈貓","normal":"貓咪幻獸","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":40,"baseDay":270,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"天象觀測站","normal":"1.45億","hard":"1.75億","nightmare":"2.1億","hell":"3.05億","abyss":"X","multiplier":1.95,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":41,"baseDay":275,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"奇景漫想","normal":"哈帕迪古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":42,"baseDay":284,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"泰坦樂氣球","normal":"2.2億","hard":"2.56億","nightmare":"3億","hell":"4.6億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":42,"baseDay":284,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"泰坦熱氣球","normal":"2.2億","hard":"2.56億","nightmare":"3億","hell":"4.6億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":43,"baseDay":298,"level":"-","country":"哈帕迪","isCountryStart":false,"name":"星空之城","normal":"3.15億","hard":"3.65億","nightmare":"4.35億","hell":"6.3億","abyss":"8.8億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":44,"baseDay":316,"level":"-","country":"伊格尼斯","isCountryStart":true,"name":"冰棱尖塔","normal":"-","hard":"8200萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjDay1Server":14},
+                          {"id":44,"baseDay":316,"level":"-","country":"伊格尼斯","isCountryStart":true,"name":"冰凌尖塔","normal":"-","hard":"8200萬","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjDay1Server":14},
                           {"id":45,"baseDay":null,"level":"198","country":"伊格尼斯","isCountryStart":false,"name":"七轉","normal":"職業等級380(6轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":46,"baseDay":329,"level":"220","country":"伊格尼斯","isCountryStart":false,"name":"黑岩遺跡","normal":"1.1億","hard":"1.3億","nightmare":"1.56億","hell":"2.3億","abyss":"X","multiplier":1.25,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":47,"baseDay":330,"level":"-","country":"伊格尼斯","isCountryStart":false,"name":"霜焰之門","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
@@ -1261,23 +1261,23 @@
                           {"id":56,"baseDay":null,"level":"230","country":"艾珀希","isCountryStart":false,"name":"八轉","normal":"職業等級480(7轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":57,"baseDay":430,"level":"250","country":"艾珀希","isCountryStart":false,"name":"潮汐靈殿","normal":"2.9億","hard":"3.5億","nightmare":"4.2億","hell":"6.2億","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":58,"baseDay":431,"level":"-","country":"艾珀希","isCountryStart":false,"name":"裏世界","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":59,"baseDay":444,"level":"-","country":"艾珀希","isCountryStart":false,"name":"焚晶融城","normal":"4.2億","hard":"5.1億","nightmare":"6.1億","hell":"9億","abyss":"X","multiplier":1.55,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":59,"baseDay":444,"level":"-","country":"艾珀希","isCountryStart":false,"name":"焚晶熔城","normal":"4.2億","hard":"5.1億","nightmare":"6.1億","hell":"9億","abyss":"X","multiplier":1.55,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":60,"baseDay":447,"level":"-","country":"艾珀希","isCountryStart":false,"name":"瓊華古契","normal":"艾珀希古遺物第二池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":61,"baseDay":458,"level":"-","country":"艾珀希","isCountryStart":false,"name":"磐岩鬥陣","normal":"6.6億","hard":"8.2億","nightmare":"9.7億","hell":"14億","abyss":"X","multiplier":1.75,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":62,"baseDay":472,"level":"-","country":"艾珀希","isCountryStart":false,"name":"耀光聖庭","normal":"10億","hard":"12億","nightmare":"14.5億","hell":"21.5億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":62,"baseDay":472,"level":"-","country":"艾珀希","isCountryStart":false,"name":"曙光聖庭","normal":"10億","hard":"12億","nightmare":"14.5億","hell":"21.5億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":63,"baseDay":477,"level":"-","country":"艾珀希","isCountryStart":false,"name":"聖玉寶札","normal":"艾珀希古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":64,"baseDay":486,"level":"-","country":"艾珀希","isCountryStart":false,"name":"幽蝕深淵","normal":"15億","hard":"18億","nightmare":"21.7億","hell":"32.2億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":65,"baseDay":500,"level":"-","country":"艾珀希","isCountryStart":false,"name":"天隕要塞","normal":"22億","hard":"25億","nightmare":"31億","hell":"44億","abyss":"55億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":66,"baseDay":518,"level":"-","country":"諾瓦","isCountryStart":true,"name":"廢土地堡","normal":"-","hard":"5.6億","nightmare":"X","hell":"X","abyss":"X","multiplier":1.0,"hasAdj":true,"adjStandard":0,"adjDay1Server":14},
                           {"id":67,"baseDay":null,"level":"260","country":"諾瓦","isCountryStart":false,"name":"九轉","normal":"職業等級580(8轉55等)","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":68,"baseDay":531,"level":"280","country":"諾瓦","isCountryStart":false,"name":"火種飛船","normal":"7.3億","hard":"9億","nightmare":"10.6億","hell":"15.5億","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":68,"baseDay":531,"level":"280","country":"諾瓦","isCountryStart":false,"name":"火種飛船","normal":"7.3億","hard":"9億","nightmare":"10.6億","hell":"15.5億","abyss":"X","multiplier":1.3,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":69,"baseDay":532,"level":"-","country":"諾瓦","isCountryStart":false,"name":"零號基地","normal":"賽季地圖","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":70,"baseDay":545,"level":"-","country":"諾瓦","isCountryStart":false,"name":"脈衝信號","normal":"11.2億","hard":"13.7億","nightmare":"15.8億","hell":"24億","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":70,"baseDay":545,"level":"-","country":"諾瓦","isCountryStart":false,"name":"脈衝信標","normal":"11.2億","hard":"13.7億","nightmare":"15.8億","hell":"24億","abyss":"X","multiplier":1.55,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":71,"baseDay":548,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第二池","hard":"","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":72,"baseDay":559,"level":"-","country":"諾瓦","isCountryStart":false,"name":"聚變爐心","normal":"16.4億","hard":"20.3億","nightmare":"23.3億","hell":"34.8億","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":73,"baseDay":573,"level":"-","country":"諾瓦","isCountryStart":false,"name":"超算中心","normal":"24.9億","hard":"31.1億","nightmare":"35.8億","hell":"53.5億","abyss":"X","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":72,"baseDay":559,"level":"-","country":"諾瓦","isCountryStart":false,"name":"融合爐心","normal":"16.4億","hard":"20.3億","nightmare":"23.3億","hell":"34.8億","abyss":"X","multiplier":1.75,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":73,"baseDay":573,"level":"-","country":"諾瓦","isCountryStart":false,"name":"超算中心","normal":"24.9億","hard":"31.1億","nightmare":"35.8億","hell":"53.5億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":74,"baseDay":578,"level":"-","country":"諾瓦","isCountryStart":false,"name":"未知","normal":"諾瓦古遺物第三池","hard":"-","nightmare":"-","hell":"-","abyss":"-","multiplier":null,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
-                          {"id":75,"baseDay":587,"level":"-","country":"諾瓦","isCountryStart":false,"name":"重裝武庫","normal":"37.3億","hard":"46.6億","nightmare":"53.3億","hell":"80億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
+                          {"id":75,"baseDay":587,"level":"-","country":"諾瓦","isCountryStart":false,"name":"重裝武器庫","normal":"37.3億","hard":"46.6億","nightmare":"53.3億","hell":"80億","abyss":"X","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0},
                           {"id":76,"baseDay":601,"level":"-","country":"諾瓦","isCountryStart":false,"name":"中樞神座","normal":"53.3億","hard":"64億","nightmare":"76.4億","hell":"106.6億","abyss":"145億","multiplier":2.0,"hasAdj":false,"adjStandard":0,"adjDay1Server":0}];
     
     const ADJUSTABLE_COUNTRIES = ["澤", "龍", "羽", "哈帕迪", "伊格尼斯", "艾珀希", "諾瓦"];
@@ -1334,13 +1334,17 @@
 
     function parseISODate(isoStr) {
       if (!isoStr || typeof isoStr !== "string") return null;
-      const parts = isoStr.split("-");
-      if (parts.length !== 3) return null;
-      const y = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10) - 1;
-      const d = parseInt(parts[2], 10);
-      if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
-      return new Date(Date.UTC(y, m, d));
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoStr.trim());
+      if (!match) return null;
+      const y = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10) - 1;
+      const d = parseInt(match[3], 10);
+      if (y < 1 || m < 0 || m > 11 || d < 1 || d > 31) return null;
+      const dateObj = new Date(Date.UTC(2000, m, d));
+      dateObj.setUTCFullYear(y);
+      // Reject overflow dates such as 2025-02-30 instead of rolling into March.
+      if (dateObj.getUTCFullYear() !== y || dateObj.getUTCMonth() !== m || dateObj.getUTCDate() !== d) return null;
+      return dateObj;
     }
 
     function addDays(dateObj, days) {
@@ -1356,7 +1360,8 @@
     }
 
     function formatDateObj(dateObj) {
-      const y = dateObj.getUTCFullYear();
+      const rawYear = dateObj.getUTCFullYear();
+      const y = rawYear < 0 ? "-" + String(-rawYear).padStart(4, "0") : String(rawYear).padStart(4, "0");
       const m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
       const d = String(dateObj.getUTCDate()).padStart(2, "0");
       const wd = WEEKDAYS[dateObj.getUTCDay()];
@@ -1400,7 +1405,7 @@
             if (parsed.seasonAdjustments && typeof parsed.seasonAdjustments === "object") {
               ADJUSTABLE_COUNTRIES.forEach((c) => {
                 if (typeof parsed.seasonAdjustments[c] === "number" && !isNaN(parsed.seasonAdjustments[c])) {
-                  state.seasonAdjustments[c] = Math.round(parsed.seasonAdjustments[c]);
+                  state.seasonAdjustments[c] = Math.max(-365, Math.min(365, Math.round(parsed.seasonAdjustments[c])));
                 }
               });
             }
@@ -1502,11 +1507,18 @@
       const currentServerDay = diffDays(refObj, startObj) + 1;
 
       let cumulativeOffset = 0;
+      let prevActualDay = 0;
 
       const rows = RAW_TIMELINE.map((item) => {
         const adjVal = item.hasAdj ? (state.seasonAdjustments[item.country] || 0) : 0;
         if (item.hasAdj) {
           cumulativeOffset += adjVal;
+          // Keep the schedule chronological: a country cannot start on or
+          // before the previous dated node (or before server day 1), however
+          // large an advance the user enters. The effective cumulative
+          // offset shown in the UI reflects this floor.
+          const minOffset = prevActualDay + 1 - item.baseDay;
+          if (cumulativeOffset < minOffset) cumulativeOffset = minOffset;
         }
 
         let actualDay = null;
@@ -1517,6 +1529,7 @@
 
         if (item.baseDay !== null) {
           actualDay = item.baseDay + cumulativeOffset;
+          prevActualDay = actualDay;
           dateObj = addDays(startObj, actualDay - 1);
           dateFmt = formatDateObj(dateObj);
           daysRemaining = actualDay - currentServerDay;
@@ -1664,14 +1677,14 @@
       } else {
         document.getElementById("dash-next-countdown").textContent = "全部已開啟";
         document.getElementById("dash-next-name").textContent = "已解鎖目前時間表全項目";
-        document.getElementById("dash-next-info").innerHTML = `<span class="dash-desc">共 77 筆節點已全部達成</span>`;
+        document.getElementById("dash-next-info").innerHTML = `<span class="dash-desc">共 ${RAW_TIMELINE.length} 筆節點已全部達成</span>`;
         document.getElementById("dash-next-date").textContent = "--";
       }
     }
 
     function updateCountryAdjustment(country, dir, rawDays) {
-      let days = parseInt(rawDays, 10);
-      if (isNaN(days) || days < 0) days = 0;
+      let days = Math.round(Number(rawDays));
+      if (!isFinite(days) || days < 0) days = 0;
       if (days > 365) days = 365;
       const signed = dir === "advance" ? -days : days;
       state.seasonAdjustments[country] = signed;
@@ -1757,15 +1770,20 @@
           dayInput.value = targetDay;
         }
       } else if (source === "day" && dayInput.value !== "") {
-        const parsed = parseInt(dayInput.value, 10);
-        if (!isNaN(parsed)) {
-          targetDay = parsed;
-          const dObj = addDays(computed.startObj, targetDay - 1);
-          dateInput.value = formatDateObj(dObj).iso;
+        const parsed = Number(dayInput.value);
+        if (!Number.isInteger(parsed) || parsed < 1 || parsed > 3650) {
+          panel.innerHTML = `<div style="font-size: 12px; color: var(--text-secondary);">請輸入 1–3650 的整數開服天數。</div>`;
+          return;
         }
+        targetDay = parsed;
       } else if (dayInput.value !== "") {
-        const parsed = parseInt(dayInput.value, 10);
-        if (!isNaN(parsed)) targetDay = parsed;
+        const parsed = Number(dayInput.value);
+        if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 3650) {
+          targetDay = parsed;
+        } else if (dateInput.value) {
+          const dObj = parseISODate(dateInput.value);
+          if (dObj) targetDay = diffDays(dObj, computed.startObj) + 1;
+        }
       } else if (dateInput.value) {
         const dObj = parseISODate(dateInput.value);
         if (dObj) targetDay = diffDays(dObj, computed.startObj) + 1;
@@ -1776,6 +1794,10 @@
       }
 
       const targetDateFmt = formatDateObj(addDays(computed.startObj, targetDay - 1));
+      // Keep the date and day inputs in sync even when the server start
+      // date changed after the lookup was entered.
+      if (source !== "date" && /^\d{4}-/.test(targetDateFmt.iso)) dateInput.value = targetDateFmt.iso;
+      if (source !== "day" && targetDay >= 1 && targetDay <= 3650) dayInput.value = targetDay;
       const datedRows = computed.rows.filter((r) => r.actualDay !== null);
       const exactMatches = datedRows.filter((r) => r.actualDay === targetDay);
       const unlocked = datedRows.filter((r) => r.actualDay <= targetDay);
@@ -1822,7 +1844,9 @@
             查詢時間點：<strong class="mono" style="color: #7dd3fc;">${targetDateFmt.display}</strong>
             （開服第 <strong class="mono" style="color: var(--accent-amber-light); font-size: 15px;">${targetDay}</strong> 天）
           </div>
-          <span class="c-badge ${COUNTRY_BADGE_CLASS[activeCountry.country] || "c-forest"}">所處國度：${escapeHTML(activeCountry.country)}（${escapeHTML(activeCountry.name)}）</span>
+          ${targetDay < countryStarts[0].actualDay
+            ? `<span class="c-badge c-forest">所處國度：尚未開服</span>`
+            : `<span class="c-badge ${COUNTRY_BADGE_CLASS[activeCountry.country] || "c-forest"}">所處國度：${escapeHTML(activeCountry.country)}（${escapeHTML(activeCountry.name)}）</span>`}
         </div>
         ${exactHTML}
         <div class="lookup-grid">
@@ -1902,7 +1926,7 @@
       if (state.onlyUpcoming) activeDesc.push("僅顯示未開啟");
       if (keywords.length > 0) activeDesc.push(`關鍵字：「${state.searchQuery.trim()}」`);
       document.getElementById("activeFilterSummary").textContent =
-        activeDesc.length > 0 ? activeDesc.join(" • ") : "目前顯示全部 77 筆項目";
+        activeDesc.length > 0 ? activeDesc.join(" • ") : `目前顯示全部 ${RAW_TIMELINE.length} 筆項目`;
 
       // Render Table Body
       const tbody = document.getElementById("scheduleTbody");
@@ -2055,6 +2079,8 @@
 
     function renderAll() {
       const computed = computeTimeline();
+      document.getElementById("totalCountBanner").textContent = RAW_TIMELINE.length;
+      document.getElementById("totalCountTable").textContent = RAW_TIMELINE.length;
       renderHeaderAndPresets(computed);
       renderDashboardCards(computed);
       renderSeasonAdjustments(computed);
@@ -2105,19 +2131,22 @@
 
       // Server Start Date & Reference Date
       document.getElementById("startDate").addEventListener("change", (e) => {
-        if (e.target.value) {
+        if (e.target.value && parseISODate(e.target.value)) {
           state.serverStartDate = e.target.value;
           safeSaveState();
           renderAll();
           showToast(`開服日期已更新為 ${state.serverStartDate}`);
+        } else {
+          renderAll();
+          showToast("開服日期無效，已回復原設定");
         }
       });
 
       document.getElementById("refDate").addEventListener("change", (e) => {
-        if (e.target.value) {
+        if (e.target.value && parseISODate(e.target.value)) {
           state.refDate = e.target.value;
-          renderAll();
         }
+        renderAll();
       });
 
       document.getElementById("btnTodayRef").addEventListener("click", () => {
@@ -2128,13 +2157,17 @@
 
       // Reverse Server Start Date Calculator
       document.getElementById("btnReverseCalc").addEventListener("click", () => {
-        const dayVal = parseInt(document.getElementById("reverseDayInput").value, 10);
-        if (isNaN(dayVal) || dayVal < 1) {
-          showToast("請輸入大於或等於 1 的有效開服天數");
+        const dayVal = Number(document.getElementById("reverseDayInput").value);
+        if (!Number.isInteger(dayVal) || dayVal < 1 || dayVal > 3650) {
+          showToast("請輸入 1–3650 的整數開服天數");
           return;
         }
-        const refObj = parseISODate(state.refDate) || new Date();
+        const refObj = parseISODate(state.refDate) || parseISODate(getTodayISO());
         const calculatedStart = addDays(refObj, -(dayVal - 1));
+        if (calculatedStart.getUTCFullYear() < 1 || calculatedStart.getUTCFullYear() > 9999) {
+          showToast("反推的開服日期超出可表示範圍");
+          return;
+        }
         const fmt = formatDateObj(calculatedStart);
         state.serverStartDate = fmt.iso;
         safeSaveState();
